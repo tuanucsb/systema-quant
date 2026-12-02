@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 396" role="img" aria-label="Comparison of Q risk-neutral pricing and P physical alpha bridged by Girsanov's theorem"><title>Comparison of Q risk-neutral pricing and P physical alpha bridged by Girsanov's theorem</title><style>
+  :root {
+    --bg: #f6f4ee; --surface: #ffffff; --surface-2: #eeeae0; --surface-3: #e2dccf;
+    --ink: #11141c; --ink-2: #363e4d; --ink-3: #50586a;
+    --line: #d5cfc2; --line-2: #b3aa99; --accent: #0b7a72;
+    --c-crisis: #c41c38; --c-act1: #155e75; --c-act2: #0f766e; --c-act3: #9c4808;
+    --c-act4: #4338ca; --c-act5: #1d4ed8; --c-act6: #0b7547; --c-act7: #7e22ce;
+    --m-crisis: #d92642; --m-act1: #0e7c9b; --m-act2: #0f8c82; --m-act3: #b85d0a;
+    --m-act4: #4f46e5; --m-act6: #0d9158; --m-act7: #9333ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #090c15; --surface: #121726; --surface-2: #192036; --surface-3: #232c48;
+      --ink: #eff3fc; --ink-2: #c4cde8; --ink-3: #94a0c4;
+      --line: #283152; --line-2: #3e4b7a; --accent: #2ee6c5;
+      --c-crisis: #ff6b84; --c-act1: #38bdf8; --c-act2: #2dd4bf; --c-act3: #fbbf24;
+      --c-act4: #818cf8; --c-act5: #60a5fa; --c-act6: #34d399; --c-act7: #c084fc;
+      --m-crisis: #ff6b84; --m-act1: #38bdf8; --m-act2: #2dd4bf; --m-act3: #fbbf24;
+      --m-act4: #818cf8; --m-act6: #34d399; --m-act7: #c084fc;
+    }
+  }
+  text { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; fill: var(--ink); }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+</style><defs><pattern id="p02-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="0.95" fill="var(--line-2)" opacity="0.42"/></pattern><marker id="p02-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ink-2)"/></marker></defs><rect width="820" height="396" rx="14" fill="var(--surface)"/><rect width="820" height="396" rx="14" fill="url(#p02-dots)"/>
+      <text x="28" y="32" class="mono" font-size="12" font-weight="700" fill="var(--ink-3)">PLATE 02 · MEUCCI'S CENTRAL DUALITY OF QUANTITATIVE FINANCE</text>
+      <text x="28" y="58" class="serif" font-size="20" font-weight="800">The Two Worlds: Risk-Neutral Pricing (ℚ) vs. Physical Alpha &amp; Risk (ℙ)</text>
+
+      <rect x="28" y="78" width="336" height="296" rx="12" fill="var(--surface-2)" stroke="var(--c-act2)" stroke-width="2"/>
+      <text x="46" y="106" font-size="15" font-weight="800" fill="var(--c-act2)">ℚ-WORLD · SELL-SIDE &amp; DERIVATIVES</text>
+      <text x="46" y="128" class="mono" font-size="12" fill="var(--ink-2)">dS = (r − q)S dt + σ S dW^ℚ</text>
+      <line x1="46" y1="140" x2="346" y2="140" stroke="var(--line-2)"/>
+      <text x="46" y="164" font-size="13" font-weight="700">Goal: Extrapolate liquid quotes by replication</text>
+      <text x="46" y="188" font-size="12.5" fill="var(--ink-2)">• Input: Today's cross-section of vanillas &amp; swaps</text>
+      <text x="46" y="210" font-size="12.5" fill="var(--ink-2)">• Math: Martingales, PDEs, FFT, Rough Vol, HJM</text>
+      <text x="46" y="232" font-size="12.5" fill="var(--ink-2)">• Drift μ: Cancels out via Δ-hedging!</text>
+      <text x="46" y="254" font-size="12.5" fill="var(--ink-2)">• Horizon: Instantaneous cross-sectional fit</text>
+      <text x="46" y="276" font-size="12.5" fill="var(--ink-2)">• Core Books: Shreve, Hull, Gatheral, Brigo</text>
+      <rect x="46" y="298" width="300" height="56" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="58" y="320" font-size="12" font-weight="700" fill="var(--c-crisis)">Trap: Treating ℚ implied probs as real forecasts</text>
+      <text x="58" y="340" font-size="12" fill="var(--ink-2)">OTM puts fold crash risk aversion into price!</text>
+
+      <rect x="456" y="78" width="336" height="296" rx="12" fill="var(--surface-2)" stroke="var(--c-act3)" stroke-width="2"/>
+      <text x="474" y="106" font-size="15" font-weight="800" fill="var(--c-act3)">ℙ-WORLD · BUY-SIDE ALPHA &amp; RISK</text>
+      <text x="474" y="128" class="mono" font-size="12" fill="var(--ink-2)">r_t = B_t f_t + ε_t,  IR = IC · √BR · TC</text>
+      <line x1="474" y1="140" x2="774" y2="140" stroke="var(--line-2)"/>
+      <text x="474" y="164" font-size="13" font-weight="700">Goal: Forecast distribution &amp; compound wealth</text>
+      <text x="474" y="188" font-size="12.5" fill="var(--ink-2)">• Input: Historical PIT panels, L3 ticks, filings</text>
+      <text x="474" y="210" font-size="12.5" fill="var(--ink-2)">• Math: RMT shrinkage, econometrics, convex MPC</text>
+      <text x="474" y="232" font-size="12.5" fill="var(--ink-2)">• Drift μ / α: The entire prize (~1–3% IC)</text>
+      <text x="474" y="254" font-size="12.5" fill="var(--ink-2)">• Horizon: Milliseconds (HFT) to months (Pods)</text>
+      <text x="474" y="276" font-size="12.5" fill="var(--ink-2)">• Core Books: Paleologo, Grinold, AFML, Bouchaud</text>
+      <rect x="474" y="298" width="300" height="56" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="486" y="320" font-size="12" font-weight="700" fill="var(--c-crisis)">Trap: Overfitting noise &amp; ignoring √Q impact</text>
+      <text x="486" y="340" font-size="12" fill="var(--ink-2)">Requires Purged CV, DSR &gt; 0.95 &amp; factor neutrality.</text>
+
+      <rect x="372" y="176" width="76" height="96" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="410" y="204" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="var(--accent)">GIRSANOV</text>
+      <text x="410" y="224" text-anchor="middle" class="mono" font-size="12" font-weight="700">dℚ / dℙ</text>
+      <text x="410" y="246" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">θ=(μ−r)/σ</text>
+      <path d="M 364 206 L 372 206" stroke="var(--accent)" stroke-width="2.5"/>
+      <path d="M 448 206 L 456 206" stroke="var(--accent)" stroke-width="2.5"/>
+    </svg>

@@ -1,0 +1,253 @@
+# -*- coding: utf-8 -*-
+"""34-Node Quant Dependency Cladogram, 5 Guided Career Pathways, 8 Historic Blowups & 10 Desk Traps."""
+
+TREE_NODES = [
+    # Stage 1: Act I — Stochastic Foundations & Ergodicity
+    {"id": "nd-ergodic", "stage": 1, "lane": 0, "lens": "P", "stop": "stop-01", "short": "Ergodic Time Growth", "title": "Non-Ergodic Multiplicative Compounding", "rests_on": [], "plain": "Separates ensemble average E[W_T] from single-timeline geometric growth (1/T) ln W_T.", "signature": r"g(f) = r + f(\mu-r) - \tfrac{1}{2}f^2\sigma^2", "books": ["bk-thorp", "bk-shreve1"], "opp": "opp-05"},
+    {"id": "nd-kelly", "stage": 1, "lane": 6, "lens": "P", "stop": "stop-01", "short": "Kelly Ruin Boundary", "title": "Continuous Kelly Fraction & 2f* Cliff", "rests_on": ["nd-ergodic"], "plain": "Pins down peak compounding leverage f* = (μ−r)/σ² and proves certainty of ruin past 2f*.", "signature": r"f^* = \frac{\mu - r}{\sigma^2},\;\; g(f^*)=r+\tfrac{1}{2}\text{SR}^2", "books": ["bk-thorp", "bk-paleologo25"], "opp": "opp-06"},
+    {"id": "nd-quadvar", "stage": 1, "lane": 2, "lens": "Q", "stop": "stop-02", "short": "Quadratic Variation", "title": "Brownian Scaling & [W, W]_t = t", "rests_on": [], "plain": "Jagged √dt increments make squared Brownian steps sum deterministically to elapsed time t.", "signature": r"(dW_t)^2 = dt,\;\; [S,S]_t = \int_0^t \sigma_u^2 S_u^2 du", "books": ["bk-shreve2", "bk-evans"], "opp": "opp-12"},
+    {"id": "nd-ito", "stage": 1, "lane": 4, "lens": "Q", "stop": "stop-02", "short": "Itô's Lemma", "title": "Stochastic Chain Rule & Convexity Drift", "rests_on": ["nd-quadvar"], "plain": "Retains second-order curvature ½ σ² S² f_{SS} dt on every nonlinear transformation or derivative.", "signature": r"df = f_t dt + f_S dS + \tfrac{1}{2}\sigma^2 S^2 f_{SS}\,dt", "books": ["bk-shreve2", "bk-oksendal"], "opp": "opp-01"},
+    {"id": "nd-girsanov", "stage": 1, "lane": 1, "lens": "Q", "stop": "stop-03", "short": "Girsanov & FTAP", "title": "Measure Tilt ℙ ↔ ℚ & Martingale Pricing", "rests_on": ["nd-ito"], "plain": "Re-weights path likelihoods by market price of risk θ = (μ−r)/σ so dynamic replication erases μ.", "signature": r"\text{NFLVR} \iff \exists\,\mathbb{Q}\sim\mathbb{P}", "books": ["bk-baxter", "bk-bjork"], "opp": "opp-12"},
+
+    # Stage 2: Act II — Derivatives, Vol Surfaces & Multi-Curve XVA (ℚ)
+    {"id": "nd-bsm", "stage": 2, "lane": 2, "lens": "Q", "stop": "stop-04", "short": "BSM PDE & Greeks", "title": "Black–Scholes–Merton Replication & Dollar Gamma", "rests_on": ["nd-ito", "nd-girsanov"], "plain": "Pits positive option convexity ½ΓS²σ_real² directly against daily time bleed Θ.", "signature": r"\Theta + (r-q)S\Delta + \tfrac{1}{2}\sigma^2 S^2\Gamma = rV", "books": ["bk-hull", "bk-taleb"], "opp": "opp-02"},
+    {"id": "nd-varswap", "stage": 2, "lane": 6, "lens": "Q", "stop": "stop-05", "short": "1/K² Variance Strip", "title": "Log-Contract Static Replication & VIX", "rests_on": ["nd-ito", "nd-bsm"], "plain": "Weights OTM puts and calls by 1/K² to lock in constant Dollar Gamma across all spot levels.", "signature": r"\mathbb{E}^{\mathbb{Q}}[RV] = \frac{2e^{rT}}{T}\int \frac{Q(K)}{K^2}dK", "books": ["bk-gatheral", "bk-derman-smile"], "opp": "opp-02"},
+    {"id": "nd-dupire", "stage": 2, "lane": 4, "lens": "Q", "stop": "stop-05", "short": "Dupire & Heston", "title": "Local Vol vs. Stochastic Vol-of-Vol", "rests_on": ["nd-bsm"], "plain": "Calibrates post-1987 equity crash skew via butterfly density ∂_{KK}C and correlated variance diffusions.", "signature": r"\sigma_{\text{loc}}^2(K,T) = \frac{\partial_T C + (r-q)K\partial_K C + qC}{\frac{1}{2}K^2\partial_{KK}C}", "books": ["bk-gatheral", "bk-bergomi"], "opp": "opp-13"},
+    {"id": "nd-roughvol", "stage": 2, "lane": 0, "lens": "Q", "stop": "stop-05", "short": "Rough Vol H ≈ 0.1", "title": "Fractional Volatility & Power-Law Skew", "rests_on": ["nd-quadvar", "nd-dupire"], "plain": "Fractional Brownian log-vol with H ≈ 0.10 explains T^{H−1/2} short-dated ATM skew explosion.", "signature": r"\mathcal{S}_{\text{ATM}}(T) \propto T^{H-1/2}\;\;(H\approx 0.1)", "books": ["bk-gatheral", "bk-bergomi"], "opp": "opp-02"},
+    {"id": "nd-hjm", "stage": 2, "lane": 1, "lens": "Q", "stop": "stop-06", "short": "HJM & SOFR OIS", "title": "Multi-Curve SOFR Discounting & HJM Drift", "rests_on": ["nd-girsanov"], "plain": "Post-2008 collateralized OIS discounting and no-arbitrage forward-rate volatility drift.", "signature": r"\alpha(t,T) = \sigma_f(t,T)\int_t^T \sigma_f(t,u)\,du", "books": ["bk-brigo", "bk-andersen"], "opp": "opp-09"},
+    {"id": "nd-xva", "stage": 2, "lane": 5, "lens": "Q", "stop": "stop-06", "short": "Credit Hazard & XVA", "title": "CVA, FVA, MVA & Wrong-Way Risk", "rests_on": ["nd-bsm", "nd-hjm"], "plain": "Prices counterparty default, collateral funding, and initial-margin capital onto derivative books.", "signature": r"V_{\text{desk}} = V_{\text{OIS}} - \text{CVA} - \text{FVA} - \text{MVA}", "books": ["bk-gregory", "bk-duffie"], "opp": "opp-09"},
+
+    # Stage 3: Act III — Portfolio Geometry, Factors & StatArb (ℙ)
+    {"id": "nd-rmt", "stage": 3, "lane": 4, "lens": "P", "stop": "stop-07", "short": "RMT & Shrinkage", "title": "Marchenko–Pastur Spectrum & Ledoit–Wolf", "rests_on": ["nd-ergodic"], "plain": "Separates true covariance factor spikes from [λ_−, λ_+] finite-sample noise eigenvalues.", "signature": r"\lambda_{\pm} = \sigma^2(1 \pm \sqrt{N/T})^2", "books": ["bk-paleologo25", "bk-meucci"], "opp": "opp-09"},
+    {"id": "nd-factors", "stage": 3, "lane": 1, "lens": "P", "stop": "stop-08", "short": "Factor Neutrality", "title": "Barra / PCA Orthogonal Residuals Bᵀw = 0", "rests_on": ["nd-rmt"], "plain": "Strips market, sector, and style betas so gross leverage targets high-breadth stock residuals.", "signature": r"r_t = B_t f_t + \varepsilon_t,\;\; B_t^{\top}w_t = 0", "books": ["bk-paleologo21", "bk-grinold"], "opp": "opp-15"},
+    {"id": "nd-fundlaw", "stage": 3, "lane": 6, "lens": "P", "stop": "stop-08", "short": "Grinold–Kahn Law", "title": "Skill × √Breadth × Transfer Coefficient", "rests_on": ["nd-kelly", "nd-factors"], "plain": "Proves tiny daily correlation IC ≈ 0.02 compounds into 2.5+ Sharpe across thousands of residual bets.", "signature": r"\text{IR} = \text{IC}\cdot\sqrt{\text{BR}}\cdot\text{TC}", "books": ["bk-grinold", "bk-paleologo25"], "opp": "opp-05"},
+    {"id": "nd-coint", "stage": 3, "lane": 2, "lens": "P", "stop": "stop-09", "short": "OU Cointegration", "title": "Ornstein–Uhlenbeck Spreads & Kalman Filter", "rests_on": ["nd-ito", "nd-factors"], "plain": "Trades stationary I(0) spreads with mean-reversion half-life ln(2)/κ and dynamic hedge slopes.", "signature": r"dX_t = \kappa(\theta - X_t)dt + \sigma dW_t", "books": ["bk-tsay", "bk-chan"], "opp": "opp-05"},
+    {"id": "nd-garch", "stage": 3, "lane": 0, "lens": "P", "stop": "stop-09", "short": "GARCH & HAR-RV", "title": "Volatility Clustering & Multi-Horizon RV", "rests_on": ["nd-quadvar", "nd-coint"], "plain": "Forecasts clustered conditional variance across daily, weekly, and monthly realized-vol cascades.", "signature": r"\sigma_t^2 = \omega + \alpha r_{t-1}^2 + \beta \sigma_{t-1}^2", "books": ["bk-tsay", "bk-qrm"], "opp": "opp-04"},
+    {"id": "nd-crowding", "stage": 3, "lane": 5, "lens": "P", "stop": "stop-08", "short": "Crowding Cascades", "title": "Endogenous Factor Liquidation (2007 Quake)", "rests_on": ["nd-factors"], "plain": "Shared pod exposures turn orthogonal paper residuals into 20-sigma correlated margin unwinds.", "signature": r"\bar{\rho}_{\text{crisis}} \to 1 \implies \text{BR}_{\text{eff}} \to 1", "books": ["bk-paleologo21", "bk-lowenstein"], "opp": "opp-03"},
+
+    # Stage 4: Act IV — Microstructure, LOB & Optimal Execution
+    {"id": "nd-lob", "stage": 4, "lane": 0, "lens": "Micro", "stop": "stop-10", "short": "L3 Queue & Microprice", "title": "FIFO Limit Order Book & Imbalance Microprice", "rests_on": ["nd-garch"], "plain": "Queue depth skew I_t shifts fair microprice toward the thin side of the order book before ticks occur.", "signature": r"P_{\text{micro}} = \frac{Q^b P^a + Q^a P^b}{Q^b + Q^a}", "books": ["bk-harris", "bk-bouchaud-tqp"], "opp": "opp-08"},
+    {"id": "nd-kyle", "stage": 4, "lane": 1, "lens": "Micro", "stop": "stop-10", "short": "Adverse Selection λ", "title": "Kyle's Lambda & Glosten–Milgrom Toxic Flow", "rests_on": ["nd-lob"], "plain": "Resting passive orders fill disproportionately when informed takers know true value already moved.", "signature": r"\lambda_{\text{Kyle}} = \frac{\sigma_v}{2\sigma_u},\;\;\Delta P = \lambda Q", "books": ["bk-foucault", "bk-harris"], "opp": "opp-03"},
+    {"id": "nd-sqrt", "stage": 4, "lane": 3, "lens": "Micro", "stop": "stop-11", "short": "√Q Impact Law", "title": "Universal Concave Metaorder Impact & C^{3/2} Wall", "rests_on": ["nd-kyle"], "plain": "Latent V-shaped liquidity creates ΔP/P ≈ Y σ √(Q/V), capping dollar capacity of high-Sharpe alpha.", "signature": r"\frac{\Delta P}{P} \approx Y\,\sigma_d\sqrt{\frac{Q}{V_d}}", "books": ["bk-bouchaud-tqp", "bk-cartea"], "opp": "opp-05"},
+    {"id": "nd-almgren", "stage": 4, "lane": 4, "lens": "Micro", "stop": "stop-11", "short": "Almgren–Chriss", "title": "Optimal Execution Shortfall-Variance Frontier", "rests_on": ["nd-sqrt", "nd-fundlaw"], "plain": "Balances temporary/permanent slippage against inventory volatility via hyperbolic-sine urgency κ.", "signature": r"x^*(t) = X_0 \frac{\sinh(\kappa(T-t))}{\sinh(\kappa T)}", "books": ["bk-cartea", "bk-gueant"], "opp": "opp-08"},
+    {"id": "nd-stoikov", "stage": 4, "lane": 2, "lens": "Micro", "stop": "stop-12", "short": "Avellaneda–Stoikov", "title": "HJB Inventory Skew & Optimal Maker Spread", "rests_on": ["nd-lob", "nd-kyle"], "plain": "Centers quotes around reservation price r = s − qγσ²τ and widens spreads when book density κ thins.", "signature": r"r = s - q\gamma\sigma^2\tau,\;\; \delta^a+\delta^b = \gamma\sigma^2\tau + \tfrac{2}{\gamma}\ln(1+\tfrac{\gamma}{\kappa})", "books": ["bk-cartea", "bk-gueant"], "opp": "opp-01"},
+    {"id": "nd-hawkes", "stage": 4, "lane": 5, "lens": "Micro", "stop": "stop-12", "short": "Hawkes Reflexivity", "title": "Self-Exciting Order Flow & Branching n → 1", "rests_on": ["nd-lob"], "plain": "Models endogenous order-splitting cascades where 75%+ of trades echo prior arrivals.", "signature": r"\lambda(t) = \mu_0 + \int_0^t \alpha e^{-\beta(t-s)}dN_s", "books": ["bk-bouchaud-tqp", "bk-cartea"], "opp": "opp-13"},
+
+    # Stage 5: Act V — Financial ML, Convex MPC & Deep Hedging
+    {"id": "nd-fracdiff", "stage": 5, "lane": 0, "lens": "ML", "stop": "stop-13", "short": "Dollar Bars & FracDiff", "title": "Information Bars & Memory-Preserving (1−B)^d", "rests_on": ["nd-coint", "nd-lob"], "plain": "Achieves ADF stationarity at d ≈ 0.35 without erasing long-horizon price memory.", "signature": r"(1-B)^d X_t = \sum_{k=0}^\infty w_k X_{t-k}", "books": ["bk-afml", "bk-mlam"], "opp": "opp-10"},
+    {"id": "nd-purgedcv", "stage": 5, "lane": 4, "lens": "ML", "stop": "stop-13", "short": "Purged Embargo CV", "title": "Triple-Barrier & Combinatorial Purged CV", "rests_on": ["nd-fracdiff"], "plain": "Quarantines overlapping forward label spans and serial correlation across train/test splits.", "signature": r"[t_i,T_i]\cap [t_{\text{test}},T_{\text{test}}+\Delta_{\text{emb}}]=\emptyset", "books": ["bk-afml", "bk-jansen"], "opp": "opp-10"},
+    {"id": "nd-dsr", "stage": 5, "lane": 5, "lens": "ML", "stop": "stop-14", "short": "Deflated Sharpe", "title": "False Strategy Hurdle √(2 ln N) & Meta-Labeling", "rests_on": ["nd-rmt", "nd-purgedcv"], "plain": "Adjusts Sharpe confidence for N backtested trials, track-record length, skew, and fat kurtosis.", "signature": r"\text{SR}_0(N) \sim \sqrt{\frac{2\ln N}{T_{\text{yr}}}},\;\;\text{DSR}>0.95", "books": ["bk-afml", "bk-causal-ml"], "opp": "opp-10"},
+    {"id": "nd-boyd", "stage": 5, "lane": 3, "lens": "P", "stop": "stop-15", "short": "Convex MPC Trading", "title": "Boyd Multi-Period Convex Optimizer", "rests_on": ["nd-fundlaw", "nd-almgren"], "plain": "Optimizes multi-horizon alpha decay, factor risk, borrow cost, |Δw|, and |Δw|^{3/2} jointly.", "signature": r"\max_w \sum_\tau (\alpha_\tau^\top w_\tau - \gamma w_\tau^\top\Sigma w_\tau - \phi(\Delta w_\tau))", "books": ["bk-boyd-cvx", "bk-boyd-mpt"], "opp": "opp-09"},
+    {"id": "nd-deephedge", "stage": 5, "lane": 2, "lens": "ML", "stop": "stop-15", "short": "Deep Hedging", "title": "Neural Hedging Under Frictions & Incomplete Jumps", "rests_on": ["nd-roughvol", "nd-almgren", "nd-boyd"], "plain": "Trains recurrent hedge policies under CVaR/entropic tail loss across rough-vol & frictional paths.", "signature": r"\inf_\theta \rho\!\left(-Z + (\delta_\theta\cdot S)_T - \text{Costs}\right)", "books": ["bk-dixon", "bk-glasserman"], "opp": "opp-02"},
+
+    # Stage 6: Act VI — DeFi AMMs, 0DTE Reflexivity & 2026–2030 Frontier
+    {"id": "nd-cfmm", "stage": 6, "lane": 1, "lens": "Q", "stop": "stop-16", "short": "CFMM Convexity", "title": "Uniswap Bonding Curves & Concentrated Liquidity", "rests_on": ["nd-bsm", "nd-boyd"], "plain": "Smart-contract reserve invariants φ(x,y) = L² turn passive LPs into short-Gamma dealers.", "signature": r"x\cdot y = L^2,\;\; V(P)=2L\sqrt{P}", "books": ["bk-boyd-cvx", "bk-cartea"], "opp": "opp-01"},
+    {"id": "nd-lvr", "stage": 6, "lane": 6, "lens": "Micro", "stop": "stop-16", "short": "AMM LVR & Hooks", "title": "Loss-Versus-Rebalancing & Dynamic Fee Hooks", "rests_on": ["nd-ito", "nd-stoikov", "nd-cfmm"], "plain": "Quantifies stale-quote arbitrage bleed ½|x''(P)|σ²P² dt and powers v4 volatility-hook design.", "signature": r"d\text{LVR}_t = \tfrac{1}{2}|x''(P_t)|\sigma_t^2 P_t^2\,dt", "books": ["bk-bouchaud-tqp", "bk-cartea"], "opp": "opp-01"},
+    {"id": "nd-0dte", "stage": 6, "lane": 2, "lens": "Q", "stop": "stop-17", "short": "0DTE Gamma Loops", "title": "Intraday 0DTE Dealer Feedback & Signatures", "rests_on": ["nd-roughvol", "nd-hawkes", "nd-deephedge"], "plain": "Dealer Γ pinning vs acceleration regimes encoded via Lyons iterated-integral Path Signatures.", "signature": r"\sigma_{\text{eff}} = \frac{\sigma_0}{1 + \lambda S \Gamma_{\text{dealer}}}", "books": ["bk-gatheral", "bk-taleb"], "opp": "opp-02"},
+    {"id": "nd-bitemporal", "stage": 6, "lane": 0, "lens": "ML", "stop": "stop-18", "short": "Bitemporal PIT Store", "title": "Effective- vs. Assertion-Time Leakage Firewall", "rests_on": ["nd-purgedcv", "nd-dsr"], "plain": "Dual-timestamp feature stores guaranteeing backtests and AI agents never read restated future data.", "signature": r"\mathcal{D}(\tau) = \{x : t_{\text{assert}}(x) \le \tau\}", "books": ["bk-afml", "bk-tidy"], "opp": "opp-07"},
+    {"id": "nd-podscale", "stage": 6, "lane": 3, "lens": "P", "stop": "stop-18", "short": "Multi-Pod Netting", "title": "Internal Crossing & Capacity-Capped Wedges", "rests_on": ["nd-crowding", "nd-sqrt", "nd-boyd"], "plain": "Explains how $60B pod platforms scale—and pinpoints $5M–$50M structural niches they must skip.", "signature": r"\text{SR}_{\text{firm}} = \frac{\sqrt{M}\,\text{SR}_0}{\sqrt{1+(M-1)\bar{\rho}}}", "books": ["bk-paleologo25", "bk-simons"], "opp": "opp-05"},
+    {"id": "nd-eventarb", "stage": 6, "lane": 4, "lens": "P", "stop": "stop-18", "short": "Nodal & Event Markets", "title": "Prediction Term-Structures & Nodal Power Control", "rests_on": ["nd-xva", "nd-coint", "nd-boyd"], "plain": "Applies stochastic storage control and no-arbitrage parity to fragmented event & power grids.", "signature": r"\mathbb{P}_{\text{Kalshi/Poly}} \leftrightarrow \mathbb{Q}_{\text{SOFR/FX}}", "books": ["bk-quantecon", "bk-brigo"], "opp": "opp-04"},
+]
+
+GRAPH_PATHWAYS = [
+    {
+        "id": "all",
+        "name": "All 34 Nodes (Full Quantitative Finance Cladogram)",
+        "badge": "Complete Atlas",
+        "desc": "Every foundational theorem, pricing surface, portfolio cleaner, microstructure law, and 2026 frontier node.",
+        "nodes": [],
+    },
+    {
+        "id": "path-q",
+        "name": "Path A · Derivatives, Volatility & XVA Quant (ℚ-World)",
+        "badge": "8 Nodes · Sell-Side & Vol",
+        "desc": "From Brownian quadratic variation and Girsanov's tilt through BSM Greeks, Rough Volatility (H ≈ 0.1), SOFR XVA, Deep Hedging, and intraday 0DTE gamma loops.",
+        "nodes": ["nd-quadvar", "nd-ito", "nd-girsanov", "nd-bsm", "nd-varswap", "nd-roughvol", "nd-xva", "nd-deephedge", "nd-0dte"],
+    },
+    {
+        "id": "path-p",
+        "name": "Path B · Equity StatArb & Multi-Manager Pod PM (ℙ-World)",
+        "badge": "8 Nodes · Buy-Side Alpha",
+        "desc": "From non-ergodic Kelly sizing through Marchenko–Pastur covariance cleaning, Barra factor neutralization, Grinold–Kahn breadth, OU cointegration, and Boyd convex MPC.",
+        "nodes": ["nd-ergodic", "nd-kelly", "nd-rmt", "nd-factors", "nd-fundlaw", "nd-coint", "nd-boyd", "nd-podscale"],
+    },
+    {
+        "id": "path-hft",
+        "name": "Path C · HFT, Market Microstructure & Execution Quant",
+        "badge": "7 Nodes · Order Books",
+        "desc": "From GARCH/RV clustering into Level-3 FIFO queues, Stoikov Microprice, Kyle's adverse selection λ, universal √Q impact, Almgren–Chriss, Avellaneda–Stoikov, and Hawkes cascades.",
+        "nodes": ["nd-garch", "nd-lob", "nd-kyle", "nd-sqrt", "nd-almgren", "nd-stoikov", "nd-hawkes"],
+    },
+    {
+        "id": "path-ml",
+        "name": "Path D · Modern Financial ML & Anti-Leakage Researcher",
+        "badge": "7 Nodes · Leakage-Free AI",
+        "desc": "From RMT noise bounds into Dollar Bars, Fractional Differentiation, Purged Embargo CV, Deflated Sharpe Ratio, Deep Hedging, and Bitemporal PIT stores.",
+        "nodes": ["nd-rmt", "nd-fracdiff", "nd-purgedcv", "nd-dsr", "nd-deephedge", "nd-0dte", "nd-bitemporal"],
+    },
+    {
+        "id": "path-defi",
+        "name": "Path E · DeFi AMM, Cross-Venue & Event-Market Quant",
+        "badge": "7 Nodes · On-Chain & New Venues",
+        "desc": "Connecting Itô convexity, BSM Gamma, Avellaneda–Stoikov, and Boyd convex math directly to Uniswap CFMMs, Loss-Versus-Rebalancing (LVR), and prediction/power markets.",
+        "nodes": ["nd-ito", "nd-bsm", "nd-stoikov", "nd-boyd", "nd-cfmm", "nd-lvr", "nd-eventarb"],
+    },
+]
+
+EMPIRICAL_LEDGER = [
+    {
+        "item": "Black Monday Portfolio Insurance Cascade (Oct 19, 1987)",
+        "sector": "Index Options & Dynamic Replication",
+        "model": "Constant-σ Gaussian BSM + frictionless Δ-selling",
+        "outcome": "S&P 500 fell −20.4% in 1 session ('20-sigma' under Gaussian BSM); futures traded at massive discount as liquidity vanished.",
+        "verdict": "Birthed permanent Equity Skew, Local Vol & Jump-Diffusion",
+        "ref_label": "Brady Commission / Black Monday",
+        "url": "https://en.wikipedia.org/wiki/Black_Monday_%281987%29",
+    },
+    {
+        "item": "Long-Term Capital Management Collapse (Aug–Sept 1998)",
+        "sector": "Fixed-Income Relative Value & Sovereign Convergence",
+        "model": "Historical Gaussian VaR + 25×–30× balance-sheet leverage (>2f*)",
+        "outcome": "Russian default froze flight-to-liquidity spreads; $4.6B equity wiped out before spreads eventually converged without LTCM.",
+        "verdict": "Proved Funding Liquidity & Crowding trump asymptotic convergence",
+        "ref_label": "Lowenstein — When Genius Failed",
+        "url": "https://en.wikipedia.org/wiki/Long-Term_Capital_Management",
+    },
+    {
+        "item": "The 'Quant Quake' Multi-Pod Meltdown (Aug 6–9, 2007)",
+        "sector": "Market-Neutral Equity Statistical Arbitrage",
+        "model": "Factor neutrality assuming zero endogenous crowding factor",
+        "outcome": "8-sigma to 25-sigma 3-day drawdowns across top StatArb books while S&P 500 was flat—then sharp V-rebound.",
+        "verdict": "Forced Crowding Monitors & Internalized Pod Risk Limits",
+        "ref_label": "Khandani & Lo (SSRN 1015987)",
+        "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1015987",
+    },
+    {
+        "item": "Lehman Default & LIBOR–OIS Blowout (Sept 2008)",
+        "sector": "Rates, Swaps & Counterparty Credit",
+        "model": "Single-curve LIBOR risk-free discounting & zero CVA",
+        "outcome": "3M LIBOR–OIS spread surged to 364 bps; banks suffered tens of billions in unhedged CVA/Wrong-Way losses.",
+        "verdict": "Created SOFR OIS Multi-Curve Pricing & XVA Desks",
+        "ref_label": "Brigo & Mercurio / Gregory XVA",
+        "url": "https://en.wikipedia.org/wiki/LIBOR%E2%80%93OIS_spread",
+    },
+    {
+        "item": "Knight Capital Router Bug ($440M in 45 Min, Aug 1, 2012)",
+        "sector": "Automated Execution & Order Routing",
+        "model": "Unflagged legacy 'Power Peg' code deployed to 1 of 8 prod servers",
+        "outcome": "Executed 4M trades across 154 stocks (397M shares), buying ask and selling bid relentlessly until capital evaporated.",
+        "verdict": "Mandated Pre-Trade Kill Switches & Atomic Deployment Hygiene",
+        "ref_label": "SEC Knight Capital Order",
+        "url": "https://en.wikipedia.org/wiki/Knight_Capital_Group",
+    },
+    {
+        "item": "'Volmageddon' Short-VIX ETN Wipeout (Feb 5, 2018)",
+        "sector": "Volatility Derivatives & Leveraged ETP Rebalancing",
+        "model": "Harvesting VRP via mechanical 4:15 PM short-gamma VIX futures rebalance",
+        "outcome": "VIX futures spiked +115% in one afternoon as XIV/SVXY bought into an empty book; XIV lost −93% overnight and terminated.",
+        "verdict": "Textbook Endogenous Short-Gamma Feedback Loop (Stop 17)",
+        "ref_label": "VIX & ETP Rebalance Feedback",
+        "url": "https://en.wikipedia.org/wiki/VIX",
+    },
+    {
+        "item": "Archegos Total-Return-Swap Blowup ($10B+, Mar 2021)",
+        "sector": "Prime Brokerage Margin & Concentrated Impact",
+        "model": "Hidden 5×–8× synthetic TRS leverage across 6 prime brokers in illiquid floats",
+        "outcome": "Credit Suisse lost $5.5B because position size Q dwarfed daily volume V_d—square-root liquidation impact crushed collateral.",
+        "verdict": "Liquidity-Adjusted VaR (Q/V_d) > Naive 1-Day VaR",
+        "ref_label": "Paul, Weiss CS Archegos Report",
+        "url": "https://en.wikipedia.org/wiki/Archegos_Capital_Management",
+    },
+    {
+        "item": "Empirical Uniswap v3 LP Returns vs. LVR Theory (2021–2025)",
+        "sector": "DeFi Automated Market Makers",
+        "model": "Passive concentrated LP yield assuming 'impermanent' mean-reverting loss",
+        "outcome": "On-chain audits across ETH/USDC pools showed arbitrageurs extracted hundreds of millions matching ∫ ½|x''|σ²P² dt.",
+        "verdict": "Validated Milionis–Moallemi–Roughgarden LVR & Dynamic Fee Hooks",
+        "ref_label": "arXiv:2208.06046",
+        "url": "https://arxiv.org/abs/2208.06046",
+    },
+]
+
+MYTHS_AND_TRAPS = [
+    {
+        "num": 1,
+        "cat": "Measure & Pricing Trap",
+        "myth": "“Risk-neutral pricing assumes real-world human investors don’t care about risk.”",
+        "truth": "ℚ works EVEN WHEN investors are intensely risk-averse—dynamic replication absorbs risk preferences into today’s spot & vanilla prices!",
+        "detail": "You never assume humans are risk-neutral; rather, once spot S_0 and hedge instruments are priced by risk-averse humans under ℙ, no-arbitrage forces relative derivative prices to obey the linear martingale expectation E^ℚ[e^{−rT}V_T].",
+        "stop": "stop-03",
+    },
+    {
+        "num": 2,
+        "cat": "Backtest Leakage Trap",
+        "myth": "“Our 5-fold cross-validated XGBoost model never saw test rows during training, so our 2.8 Sharpe is out-of-sample.”",
+        "truth": "Random K-Fold on overlapping 5-day return labels leaks both pre-test and post-test paths directly into training folds!",
+        "detail": "If Tuesday is in Test and Monday/Wednesday are in Train, their 5-day forward labels share 80% of the exact same price shocks! Always use Purged + Embargoed Cross-Validation and bitemporal assertion-time snapshots.",
+        "stop": "stop-13",
+    },
+    {
+        "num": 3,
+        "cat": "Execution Mirage Trap",
+        "myth": "“If we execute with passive limit orders instead of market orders, we earn the half-spread instead of paying it!”",
+        "truth": "Adverse selection ensures passive limit orders fill 100% when informed flow runs through your price and 0% when alpha runs away!",
+        "detail": "In OHLCV or mid-price backtests without Level-3 FIFO queue modeling, 'free passive fills' routinely manufacture 3.0-Sharpe paper ghosts that bleed −1.5 Sharpe on day one in production.",
+        "stop": "stop-10",
+    },
+    {
+        "num": 4,
+        "cat": "Compounding & Sizing Trap",
+        "myth": "“Doubling leverage on a positive-Sharpe strategy doubles your long-run compounded wealth growth.”",
+        "truth": "Time-average log growth g(f) = r + f(μ−r) − ½f²σ² is concave—past f*, extra leverage REDUCES growth and past 2f* guarantees ruin!",
+        "detail": "Because μ̂ carries wide estimation error while −½f²σ² bites deterministically every day, seasoned systematic PMs size at 0.25× to 0.50× theoretical Kelly.",
+        "stop": "stop-01",
+    },
+    {
+        "num": 5,
+        "cat": "Portfolio Optimization Trap",
+        "myth": "“More stocks N in Markowitz w ∝ Σ̂⁻¹α always gives cleaner diversification.”",
+        "truth": "As N approaches sample length T, sample covariance Σ̂ develops fake near-zero Marchenko–Pastur eigenvalues that blow up Σ̂⁻¹!",
+        "detail": "Without factor decomposition (Barra/PCA) or Ledoit–Wolf / RMT shrinkage, adding assets increases estimation variance faster than diversification reduces it.",
+        "stop": "stop-07",
+    },
+    {
+        "num": 6,
+        "cat": "Time-Series Econometrics Trap",
+        "myth": "“Coca-Cola and Pepsi have a 0.88 return correlation, so their price gap must mean-revert.”",
+        "truth": "Return correlation measures co-movement over 1 bar; only cointegration (I(0) stationary spread) tethers price levels together!",
+        "detail": "Two correlated random walks without an error-correction tether have variance growing linearly with time O(t), eventually blowing through any pair-trader's stop-loss.",
+        "stop": "stop-09",
+    },
+    {
+        "num": 7,
+        "cat": "Sharpe Statistics Trap",
+        "myth": "“Multiplying monthly Sharpe by √12 (or daily by √252) is always valid regardless of return autocorrelation.”",
+        "truth": "Positive serial correlation (smoothed credit/illiquid marks or overlapping returns) overstates annualized Sharpe by 30%–100%+!",
+        "detail": "Andrew Lo (2002) proved √q annualization holds ONLY for uncorrelated increments; negatively autocorrelated market-making returns actually understate multi-month Sharpe while smoothed marks wildly inflate it.",
+        "stop": "stop-14",
+    },
+    {
+        "num": 8,
+        "cat": "Volatility Trading Myth",
+        "myth": "“VIX is at 13 (historically low), so buying VIX calls or VXX is a cheap, positive-expectation hedge.”",
+        "truth": "VIX spot is uninvestable—VIX ETPs roll upward-sloping contango futures, bleeding 4%–8% per month during calm low-vol regimes!",
+        "detail": "Low realized vol regimes persist via GARCH/rough clustering while steep VIX term-structure roll carry steadily grinds long-VIX holders down unless timed around convex structural catalysts.",
+        "stop": "stop-05",
+    },
+    {
+        "num": 9,
+        "cat": "DeFi Liquidity Myth",
+        "myth": "“Concentrating Uniswap v3 liquidity into a ±1% tick range is free boosted APR as long as price comes back to where it started.”",
+        "truth": "Concentrating liquidity magnifies negative Gamma |x''(P)| by 20×–50×, turning every path oscillation into permanent LVR arbitrage bleed!",
+        "detail": "Even if ETH starts at $3,000, wiggles 40 times, and finishes at $3,000.00, CEX–DEX arbitrageurs extracted ½|x''|σ²P² on every single wiggle—only fee revenue > LVR saves the LP.",
+        "stop": "stop-16",
+    },
+    {
+        "num": 10,
+        "cat": "Career & Alpha Strategy Trap",
+        "myth": "“To succeed as an independent or boutique quant, copy what Citadel and Jane Street trade on S&P 500 large-caps.”",
+        "truth": "Competing head-on in high-capacity colocation arenas fights $1B infra budgets—edge lives inside THEIR C^{3/2} capacity blind spots!",
+        "detail": "A $50B pod platform cannot waste researcher headcount on a $3M-capacity DeFi hook, nodal battery arbitrage, small-cap cross-asset filing lag, or boutique B2B bitemporal tooling—which is precisely why those wedges pay outsized returns.",
+        "stop": "stop-18",
+    },
+]

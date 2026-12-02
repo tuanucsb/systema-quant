@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 392" role="img" aria-label="Two-panel chart showing non-ergodic wealth ruin vs concave Kelly growth parabola"><title>Two-panel chart showing non-ergodic wealth ruin vs concave Kelly growth parabola</title><style>
+  :root {
+    --bg: #f6f4ee; --surface: #ffffff; --surface-2: #eeeae0; --surface-3: #e2dccf;
+    --ink: #11141c; --ink-2: #363e4d; --ink-3: #50586a;
+    --line: #d5cfc2; --line-2: #b3aa99; --accent: #0b7a72;
+    --c-crisis: #c41c38; --c-act1: #155e75; --c-act2: #0f766e; --c-act3: #9c4808;
+    --c-act4: #4338ca; --c-act5: #1d4ed8; --c-act6: #0b7547; --c-act7: #7e22ce;
+    --m-crisis: #d92642; --m-act1: #0e7c9b; --m-act2: #0f8c82; --m-act3: #b85d0a;
+    --m-act4: #4f46e5; --m-act6: #0d9158; --m-act7: #9333ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #090c15; --surface: #121726; --surface-2: #192036; --surface-3: #232c48;
+      --ink: #eff3fc; --ink-2: #c4cde8; --ink-3: #94a0c4;
+      --line: #283152; --line-2: #3e4b7a; --accent: #2ee6c5;
+      --c-crisis: #ff6b84; --c-act1: #38bdf8; --c-act2: #2dd4bf; --c-act3: #fbbf24;
+      --c-act4: #818cf8; --c-act5: #60a5fa; --c-act6: #34d399; --c-act7: #c084fc;
+      --m-crisis: #ff6b84; --m-act1: #38bdf8; --m-act2: #2dd4bf; --m-act3: #fbbf24;
+      --m-act4: #818cf8; --m-act6: #34d399; --m-act7: #c084fc;
+    }
+  }
+  text { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; fill: var(--ink); }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+</style><defs><pattern id="p03-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="0.95" fill="var(--line-2)" opacity="0.42"/></pattern><marker id="p03-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ink-2)"/></marker></defs><rect width="820" height="392" rx="14" fill="var(--surface)"/><rect width="820" height="392" rx="14" fill="url(#p03-dots)"/>
+      <text x="28" y="32" class="mono" font-size="12" font-weight="700" fill="var(--ink-3)">PLATE 03 · ERGODICITY BREAKDOWN &amp; THE KELLY RUIN CLIFF</text>
+      <text x="28" y="58" class="serif" font-size="20" font-weight="800">Panel A: Ensemble Mirage vs. Typical Ruin · Panel B: Concave Growth g(f)</text>
+
+      <rect x="28" y="78" width="370" height="292" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="44" y="102" font-size="13" font-weight="800">A. Multiplicative Wealth Paths (Over-Leveraged)</text>
+      <line x1="56" y1="330" x2="378" y2="330" stroke="var(--line-2)" stroke-width="1.5"/>
+      <line x1="56" y1="118" x2="56" y2="330" stroke="var(--line-2)" stroke-width="1.5"/>
+      <path d="M 56 260 Q 180 220, 372 126" fill="none" stroke="var(--c-act3)" stroke-width="2.8" stroke-dasharray="6 4"/>
+      <text x="210" y="144" font-size="12" font-weight="700" fill="var(--c-act3)">Ensemble Mean E[W_t] ↑</text>
+      <path d="M 56 260 L 96 244 L 136 278 L 176 266 L 216 302 L 266 316 L 320 325 L 372 328" fill="none" stroke="var(--c-crisis)" stroke-width="2.8"/>
+      <path d="M 56 260 L 96 274 L 136 292 L 186 308 L 246 322 L 372 329" fill="none" stroke="var(--c-crisis)" stroke-width="1.8" opacity="0.65"/>
+      <path d="M 56 260 L 106 238 L 156 218 L 216 198 L 296 176 L 372 156" fill="none" stroke="var(--c-act2)" stroke-width="2.8"/>
+      <text x="234" y="196" font-size="12" font-weight="700" fill="var(--c-act2)">Optimal Kelly f* ↑</text>
+      <text x="196" y="318" font-size="12" font-weight="700" fill="var(--c-crisis)">99% Paths at f &gt; 2f* → $0</text>
+      <text x="56" y="354" class="mono" font-size="12" fill="var(--ink-3)">Time Horizon T →</text>
+
+      <rect x="422" y="78" width="370" height="292" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="438" y="102" font-size="13" font-weight="800">B. Time-Average Log Growth g(f) = f(μ−r) − ½f²σ²</text>
+      <line x1="452" y1="264" x2="772" y2="264" stroke="var(--ink-3)" stroke-width="1.5"/>
+      <line x1="452" y1="118" x2="452" y2="342" stroke="var(--line-2)" stroke-width="1.5"/>
+      <path d="M 452 264 Q 564 96, 676 264 T 764 344" fill="none" stroke="var(--c-act2)" stroke-width="3"/>
+      <line x1="564" y1="180" x2="564" y2="264" stroke="var(--c-act2)" stroke-dasharray="4 3"/>
+      <circle cx="564" cy="180" r="5.5" fill="var(--c-act2)"/>
+      <text x="564" y="166" text-anchor="middle" font-size="12" font-weight="800" fill="var(--c-act2)">Peak f* = (μ−r)/σ²</text>
+      <circle cx="508" cy="202" r="5" fill="var(--c-act1)"/>
+      <text x="498" y="194" text-anchor="end" font-size="12" font-weight="700" fill="var(--c-act1)">½f* (75% growth, ¼ var)</text>
+      <circle cx="676" cy="264" r="5.5" fill="var(--c-crisis)"/>
+      <text x="676" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="var(--c-crisis)">2f* Cliff</text>
+      <text x="720" y="328" font-size="12" font-weight="800" fill="var(--c-crisis)">RUIN ZONE</text>
+      <text x="452" y="356" class="mono" font-size="12" fill="var(--ink-3)">Leverage Multiplier f →</text>
+    </svg>

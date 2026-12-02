@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" role="img" aria-label="Comparison of smooth differentiable curve versus rough Brownian path accumulating quadratic variation"><title>Comparison of smooth differentiable curve versus rough Brownian path accumulating quadratic variation</title><style>
+  :root {
+    --bg: #f6f4ee; --surface: #ffffff; --surface-2: #eeeae0; --surface-3: #e2dccf;
+    --ink: #11141c; --ink-2: #363e4d; --ink-3: #50586a;
+    --line: #d5cfc2; --line-2: #b3aa99; --accent: #0b7a72;
+    --c-crisis: #c41c38; --c-act1: #155e75; --c-act2: #0f766e; --c-act3: #9c4808;
+    --c-act4: #4338ca; --c-act5: #1d4ed8; --c-act6: #0b7547; --c-act7: #7e22ce;
+    --m-crisis: #d92642; --m-act1: #0e7c9b; --m-act2: #0f8c82; --m-act3: #b85d0a;
+    --m-act4: #4f46e5; --m-act6: #0d9158; --m-act7: #9333ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #090c15; --surface: #121726; --surface-2: #192036; --surface-3: #232c48;
+      --ink: #eff3fc; --ink-2: #c4cde8; --ink-3: #94a0c4;
+      --line: #283152; --line-2: #3e4b7a; --accent: #2ee6c5;
+      --c-crisis: #ff6b84; --c-act1: #38bdf8; --c-act2: #2dd4bf; --c-act3: #fbbf24;
+      --c-act4: #818cf8; --c-act5: #60a5fa; --c-act6: #34d399; --c-act7: #c084fc;
+      --m-crisis: #ff6b84; --m-act1: #38bdf8; --m-act2: #2dd4bf; --m-act3: #fbbf24;
+      --m-act4: #818cf8; --m-act6: #34d399; --m-act7: #c084fc;
+    }
+  }
+  text { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; fill: var(--ink); }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+</style><defs><pattern id="p04-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="0.95" fill="var(--line-2)" opacity="0.42"/></pattern><marker id="p04-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ink-2)"/></marker></defs><rect width="820" height="390" rx="14" fill="var(--surface)"/><rect width="820" height="390" rx="14" fill="url(#p04-dots)"/>
+      <text x="28" y="32" class="mono" font-size="12" font-weight="700" fill="var(--ink-3)">PLATE 04 · QUADRATIC VARIATION &amp; ITÔ CONVEXITY DRIFT</text>
+      <text x="28" y="58" class="serif" font-size="20" font-weight="800">Why Smooth Curves Flatten (dx² → 0) While Brownian Paths Curve Upward (dW² = dt)</text>
+
+      <rect x="28" y="78" width="370" height="290" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="44" y="104" font-size="13" font-weight="800" fill="var(--c-act1)">Smooth C¹ Path: Zooming In Gives Straight Line</text>
+      <path d="M 54 294 C 140 278, 230 164, 368 140" fill="none" stroke="var(--c-act1)" stroke-width="3"/>
+      <circle cx="212" cy="212" r="34" fill="none" stroke="var(--ink-2)" stroke-dasharray="4 3"/>
+      <text x="60" y="154" class="mono" font-size="12.5" fill="var(--ink-2)">Δx ~ Δt</text>
+      <text x="60" y="176" class="mono" font-size="12.5" fill="var(--ink-2)">∑(Δx)² ~ T · Δt → 0</text>
+      <text x="44" y="336" font-size="12.5" fill="var(--ink-2)">Newton–Leibniz drops ½ f''(x)(dx)² cleanly.</text>
+
+      <rect x="422" y="78" width="370" height="290" rx="10" fill="var(--surface-2)" stroke="var(--c-act2)" stroke-width="1.8"/>
+      <text x="438" y="104" font-size="13" font-weight="800" fill="var(--c-act2)">Brownian Path W_t: Self-Similar √dt Roughness</text>
+      <path d="M 446 250 L 464 218 L 482 262 L 500 206 L 518 242 L 536 184 L 554 228 L 572 172 L 590 214 L 608 164 L 626 202 L 644 152 L 662 194 L 680 144 L 698 182 L 716 148 L 734 176 L 764 136" fill="none" stroke="var(--c-act2)" stroke-width="2.5"/>
+      <text x="448" y="300" class="mono" font-size="12.5" font-weight="700" fill="var(--c-act2)">ΔW ~ √Δt  ⇒  ∑(ΔW_i)² → T (Exact!)</text>
+      <text x="448" y="326" font-size="12.5" fill="var(--ink-2)">Jaggedness pumps +½ σ² S² f''(S) dt into every</text>
+      <text x="448" y="346" font-size="12.5" fill="var(--ink-2)">convex option, variance swap, and AMM pool!</text>
+    </svg>

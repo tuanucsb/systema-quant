@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 388" role="img" aria-label="Almgren-Chriss execution schedule and universal square-root market impact curve with decay"><title>Almgren-Chriss execution schedule and universal square-root market impact curve with decay</title><style>
+  :root {
+    --bg: #f6f4ee; --surface: #ffffff; --surface-2: #eeeae0; --surface-3: #e2dccf;
+    --ink: #11141c; --ink-2: #363e4d; --ink-3: #50586a;
+    --line: #d5cfc2; --line-2: #b3aa99; --accent: #0b7a72;
+    --c-crisis: #c41c38; --c-act1: #155e75; --c-act2: #0f766e; --c-act3: #9c4808;
+    --c-act4: #4338ca; --c-act5: #1d4ed8; --c-act6: #0b7547; --c-act7: #7e22ce;
+    --m-crisis: #d92642; --m-act1: #0e7c9b; --m-act2: #0f8c82; --m-act3: #b85d0a;
+    --m-act4: #4f46e5; --m-act6: #0d9158; --m-act7: #9333ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #090c15; --surface: #121726; --surface-2: #192036; --surface-3: #232c48;
+      --ink: #eff3fc; --ink-2: #c4cde8; --ink-3: #94a0c4;
+      --line: #283152; --line-2: #3e4b7a; --accent: #2ee6c5;
+      --c-crisis: #ff6b84; --c-act1: #38bdf8; --c-act2: #2dd4bf; --c-act3: #fbbf24;
+      --c-act4: #818cf8; --c-act5: #60a5fa; --c-act6: #34d399; --c-act7: #c084fc;
+      --m-crisis: #ff6b84; --m-act1: #38bdf8; --m-act2: #2dd4bf; --m-act3: #fbbf24;
+      --m-act4: #818cf8; --m-act6: #34d399; --m-act7: #c084fc;
+    }
+  }
+  text { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; fill: var(--ink); }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+</style><defs><pattern id="p11-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="0.95" fill="var(--line-2)" opacity="0.42"/></pattern><marker id="p11-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ink-2)"/></marker></defs><rect width="820" height="388" rx="14" fill="var(--surface)"/><rect width="820" height="388" rx="14" fill="url(#p11-dots)"/>
+      <text x="28" y="32" class="mono" font-size="12" font-weight="700" fill="var(--ink-3)">PLATE 11 · ALMGREN–CHRISS TRAJECTORY &amp; UNIVERSAL SQUARE-ROOT IMPACT</text>
+      <text x="28" y="58" class="serif" font-size="20" font-weight="800">Left: Inventory Schedule x*(t) · Right: Concave Metaorder Impact ΔP/P ≈ Y σ √(Q/V)</text>
+
+      <rect x="28" y="80" width="370" height="286" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="44" y="106" font-size="13" font-weight="800">Remaining Parent Inventory x(t) Over [0, T]</text>
+      <line x1="60" y1="322" x2="372" y2="322" stroke="var(--line-2)"/>
+      <line x1="60" y1="126" x2="60" y2="322" stroke="var(--line-2)"/>
+      <line x1="60" y1="136" x2="364" y2="322" stroke="var(--ink-3)" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <path d="M 60 136 C 110 248, 204 306, 364 322" fill="none" stroke="var(--c-act4)" stroke-width="3.2"/>
+      <text x="236" y="212" font-size="12.5" font-weight="700" fill="var(--ink-3)">Risk-Neutral TWAP (λ=0)</text>
+      <text x="120" y="286" font-size="12.5" font-weight="800" fill="var(--c-act4)">Urgent sinh(κ(T−t)) ↑λ</text>
+      <text x="216" y="346" text-anchor="middle" class="mono" font-size="12" fill="var(--ink-2)">Execution Clock t → T</text>
+
+      <rect x="422" y="80" width="370" height="286" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="438" y="106" font-size="13" font-weight="800">Universal √Q Impact &amp; Post-Trade Relaxation</text>
+      <line x1="454" y1="322" x2="768" y2="322" stroke="var(--line-2)"/>
+      <line x1="454" y1="126" x2="454" y2="322" stroke="var(--line-2)"/>
+      <path d="M 454 322 Q 496 196, 624 156 C 668 206, 712 224, 764 232" fill="none" stroke="var(--c-act3)" stroke-width="3.2"/>
+      <line x1="624" y1="156" x2="624" y2="322" stroke="var(--line-2)" stroke-dasharray="4 3"/>
+      <text x="536" y="150" font-size="12.5" font-weight="800" fill="var(--c-act3)">Peak ~ Y σ √(Q/V)</text>
+      <text x="698" y="212" font-size="12" font-weight="700" fill="var(--c-act2)">Propagator Decay</text>
+      <text x="624" y="346" text-anchor="middle" class="mono" font-size="12" fill="var(--ink-2)">Metaorder Ends (t = T)</text>
+    </svg>

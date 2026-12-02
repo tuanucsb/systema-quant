@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 404" role="img" aria-label="Cover prism refracting raw market chaos into six ordered quantitative finance acts"><title>Cover prism refracting raw market chaos into six ordered quantitative finance acts</title><style>
+  :root {
+    --bg: #f6f4ee; --surface: #ffffff; --surface-2: #eeeae0; --surface-3: #e2dccf;
+    --ink: #11141c; --ink-2: #363e4d; --ink-3: #50586a;
+    --line: #d5cfc2; --line-2: #b3aa99; --accent: #0b7a72;
+    --c-crisis: #c41c38; --c-act1: #155e75; --c-act2: #0f766e; --c-act3: #9c4808;
+    --c-act4: #4338ca; --c-act5: #1d4ed8; --c-act6: #0b7547; --c-act7: #7e22ce;
+    --m-crisis: #d92642; --m-act1: #0e7c9b; --m-act2: #0f8c82; --m-act3: #b85d0a;
+    --m-act4: #4f46e5; --m-act6: #0d9158; --m-act7: #9333ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #090c15; --surface: #121726; --surface-2: #192036; --surface-3: #232c48;
+      --ink: #eff3fc; --ink-2: #c4cde8; --ink-3: #94a0c4;
+      --line: #283152; --line-2: #3e4b7a; --accent: #2ee6c5;
+      --c-crisis: #ff6b84; --c-act1: #38bdf8; --c-act2: #2dd4bf; --c-act3: #fbbf24;
+      --c-act4: #818cf8; --c-act5: #60a5fa; --c-act6: #34d399; --c-act7: #c084fc;
+      --m-crisis: #ff6b84; --m-act1: #38bdf8; --m-act2: #2dd4bf; --m-act3: #fbbf24;
+      --m-act4: #818cf8; --m-act6: #34d399; --m-act7: #c084fc;
+    }
+  }
+  text { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; fill: var(--ink); }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+</style><defs><pattern id="p01-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="0.95" fill="var(--line-2)" opacity="0.42"/></pattern><marker id="p01-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ink-2)"/></marker></defs><rect width="820" height="404" rx="14" fill="var(--surface)"/><rect width="820" height="404" rx="14" fill="url(#p01-dots)"/>
+      <text x="28" y="34" class="mono" font-size="12" font-weight="700" fill="var(--ink-3)">PLATE 01 · ARCHITECTURAL PRISM OF QUANTITATIVE FINANCE</text>
+      <text x="28" y="60" class="serif" font-size="21" font-weight="800">From Raw Non-Stationary Market Noise to Six Disciplined Quant Beams</text>
+
+      <rect x="28" y="84" width="210" height="296" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="42" y="110" font-size="13" font-weight="800" fill="var(--c-crisis)">RAW MARKET CHAOS</text>
+      <path d="M 42 162 L 66 138 L 85 184 L 108 130 L 130 198 L 154 148 L 178 210 L 204 140 L 224 176" fill="none" stroke="var(--c-crisis)" stroke-width="2.4"/>
+      <text x="42" y="238" font-size="12.5" fill="var(--ink-2)">• Leverage &amp; non-ergodic ruin</text>
+      <text x="42" y="260" font-size="12.5" fill="var(--ink-2)">• Crash skew &amp; rough jumps</text>
+      <text x="42" y="282" font-size="12.5" fill="var(--ink-2)">• SNR ~ 10⁻³ &amp; RMT noise</text>
+      <text x="42" y="304" font-size="12.5" fill="var(--ink-2)">• Adverse selection &amp; √Q impact</text>
+      <text x="42" y="326" font-size="12.5" fill="var(--ink-2)">• Lookahead &amp; Sharpe mirages</text>
+      <path d="M 238 228 L 288 228" stroke="var(--c-crisis)" stroke-width="2.6" stroke-dasharray="5 4"/>
+
+      <polygon points="356,104 282,344 430,344" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="2.6"/>
+      <polygon points="356,136 306,324 406,324" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+      <text x="356" y="246" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="var(--accent)">NO-ARB ℚ</text>
+      <text x="356" y="266" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="var(--ink-2)">× ITÔ ×</text>
+      <text x="356" y="286" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="var(--c-act3)">BAYES ℙ</text>
+      <text x="356" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-3)">7-Slot Repeating Spec-Board</text>
+
+      <path d="M 392 178 C 445 140, 470 112, 516 112" fill="none" stroke="var(--m-act1)" stroke-width="3.2"/>
+      <path d="M 398 198 C 448 175, 474 158, 516 158" fill="none" stroke="var(--m-act2)" stroke-width="3.2"/>
+      <path d="M 404 218 C 452 208, 476 204, 516 204" fill="none" stroke="var(--m-act3)" stroke-width="3.2"/>
+      <path d="M 410 238 C 454 244, 478 250, 516 250" fill="none" stroke="var(--m-act4)" stroke-width="3.2"/>
+      <path d="M 416 258 C 456 280, 480 296, 516 296" fill="none" stroke="var(--m-act6)" stroke-width="3.2"/>
+      <path d="M 422 278 C 458 316, 482 342, 516 342" fill="none" stroke="var(--m-act7)" stroke-width="3.2"/>
+
+      <rect x="516" y="94" width="276" height="34" rx="7" fill="var(--surface-2)" stroke="var(--m-act1)" stroke-width="1.6"/>
+      <text x="528" y="116" font-size="12.5" font-weight="700" fill="var(--c-act1)">Act I · Ergodicity, Itô &amp; Girsanov</text>
+      <rect x="516" y="140" width="276" height="34" rx="7" fill="var(--surface-2)" stroke="var(--m-act2)" stroke-width="1.6"/>
+      <text x="528" y="162" font-size="12.5" font-weight="700" fill="var(--c-act2)">Act II · Surfaces, Rough Vol &amp; XVA (ℚ)</text>
+      <rect x="516" y="186" width="276" height="34" rx="7" fill="var(--surface-2)" stroke="var(--m-act3)" stroke-width="1.6"/>
+      <text x="528" y="208" font-size="12.5" font-weight="700" fill="var(--c-act3)">Act III · RMT, Factors &amp; StatArb (ℙ)</text>
+      <rect x="516" y="232" width="276" height="34" rx="7" fill="var(--surface-2)" stroke="var(--m-act4)" stroke-width="1.6"/>
+      <text x="528" y="254" font-size="12.5" font-weight="700" fill="var(--c-act4)">Act IV · LOB Queues &amp; √Q Execution</text>
+      <rect x="516" y="278" width="276" height="34" rx="7" fill="var(--surface-2)" stroke="var(--m-act6)" stroke-width="1.6"/>
+      <text x="528" y="300" font-size="12.5" font-weight="700" fill="var(--c-act6)">Act V · Purged ML, DSR &amp; Deep Hedging</text>
+      <rect x="516" y="324" width="276" height="34" rx="7" fill="var(--surface-2)" stroke="var(--m-act7)" stroke-width="1.6"/>
+      <text x="528" y="346" font-size="12.5" font-weight="700" fill="var(--c-act7)">Act VI · DeFi LVR, 0DTE &amp; 2026 Wedges</text>
+    </svg>

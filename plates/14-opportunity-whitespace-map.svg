@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" role="img" aria-label="Quadrant map plotting quantitative finance opportunities by structural moat versus capital accessibility"><title>Quadrant map plotting quantitative finance opportunities by structural moat versus capital accessibility</title><style>
+  :root {
+    --bg: #f6f4ee; --surface: #ffffff; --surface-2: #eeeae0; --surface-3: #e2dccf;
+    --ink: #11141c; --ink-2: #363e4d; --ink-3: #50586a;
+    --line: #d5cfc2; --line-2: #b3aa99; --accent: #0b7a72;
+    --c-crisis: #c41c38; --c-act1: #155e75; --c-act2: #0f766e; --c-act3: #9c4808;
+    --c-act4: #4338ca; --c-act5: #1d4ed8; --c-act6: #0b7547; --c-act7: #7e22ce;
+    --m-crisis: #d92642; --m-act1: #0e7c9b; --m-act2: #0f8c82; --m-act3: #b85d0a;
+    --m-act4: #4f46e5; --m-act6: #0d9158; --m-act7: #9333ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #090c15; --surface: #121726; --surface-2: #192036; --surface-3: #232c48;
+      --ink: #eff3fc; --ink-2: #c4cde8; --ink-3: #94a0c4;
+      --line: #283152; --line-2: #3e4b7a; --accent: #2ee6c5;
+      --c-crisis: #ff6b84; --c-act1: #38bdf8; --c-act2: #2dd4bf; --c-act3: #fbbf24;
+      --c-act4: #818cf8; --c-act5: #60a5fa; --c-act6: #34d399; --c-act7: #c084fc;
+      --m-crisis: #ff6b84; --m-act1: #38bdf8; --m-act2: #2dd4bf; --m-act3: #fbbf24;
+      --m-act4: #818cf8; --m-act6: #34d399; --m-act7: #c084fc;
+    }
+  }
+  text { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; fill: var(--ink); }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+</style><defs><pattern id="p14-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="0.95" fill="var(--line-2)" opacity="0.42"/></pattern><marker id="p14-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ink-2)"/></marker></defs><rect width="820" height="390" rx="14" fill="var(--surface)"/><rect width="820" height="390" rx="14" fill="url(#p14-dots)"/>
+      <text x="28" y="32" class="mono" font-size="12" font-weight="700" fill="var(--ink-3)">PLATE 14 · 2026–2030 QUANTITATIVE FINANCE OPPORTUNITY QUADRANT</text>
+      <text x="28" y="58" class="serif" font-size="18.5" font-weight="800">Mapping Structural Moat vs. Nimble Accessibility (Avoiding $60B Pod Traps)</text>
+
+      <rect x="28" y="78" width="764" height="292" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <line x1="92" y1="328" x2="762" y2="328" stroke="var(--line-2)" stroke-width="1.6"/>
+      <line x1="92" y1="98" x2="92" y2="328" stroke="var(--line-2)" stroke-width="1.6"/>
+      <line x1="427" y1="98" x2="427" y2="328" stroke="var(--line)" stroke-dasharray="5 4"/>
+      <line x1="92" y1="213" x2="762" y2="213" stroke="var(--line)" stroke-dasharray="5 4"/>
+
+      <rect x="444" y="106" width="306" height="96" rx="8" fill="var(--surface)" stroke="var(--c-act6)" stroke-width="1.8"/>
+      <text x="458" y="128" font-size="12.5" font-weight="800" fill="var(--c-act6)">ASYMMETRIC FRONTIER WEDGES</text>
+      <circle cx="476" cy="150" r="6" fill="var(--m-act7)"/><text x="490" y="154" font-size="12">Bitemporal PIT Store &amp; Rust L3 LOB Sim</text>
+      <circle cx="476" cy="172" r="6" fill="var(--m-act2)"/><text x="490" y="176" font-size="12">DeFi v4 Hooks / Solver Auctions / Event Arb</text>
+      <circle cx="476" cy="192" r="6" fill="var(--m-act3)"/><text x="490" y="196" font-size="12">Nodal Power BESS &amp; Small-Cap Cross-Asset</text>
+
+      <rect x="112" y="106" width="296" height="96" rx="8" fill="var(--surface)" stroke="var(--line-2)"/>
+      <text x="126" y="128" font-size="12.5" font-weight="800" fill="var(--c-act4)">INSTITUTIONAL FORTRESS ($50M+ Infra)</text>
+      <circle cx="140" cy="154" r="6" fill="var(--m-act4)"/><text x="154" y="158" font-size="12">Multi-Pod Global Equity Internal Crossing</text>
+      <circle cx="140" cy="178" r="6" fill="var(--m-act1)"/><text x="154" y="182" font-size="12">FPGA / Microwave CME–Nasdaq Colocation</text>
+
+      <rect x="112" y="226" width="296" height="86" rx="8" fill="var(--surface)" stroke="var(--c-crisis)"/>
+      <text x="126" y="248" font-size="12.5" font-weight="800" fill="var(--c-crisis)">DEAD ZONE · COMMODITIZED / CROWDED</text>
+      <text x="126" y="272" font-size="12" fill="var(--ink-2)">• Naive S&amp;P 500 daily OHLCV XGBoost</text>
+      <text x="126" y="294" font-size="12" fill="var(--ink-2)">• Unhedged short-vol / static v3 LPing</text>
+
+      <rect x="444" y="226" width="306" height="86" rx="8" fill="var(--surface)" stroke="var(--c-act1)"/>
+      <text x="458" y="248" font-size="12.5" font-weight="800" fill="var(--c-act1)">EDUCATION &amp; OPEN-SOURCE LEVERAGE</text>
+      <text x="458" y="272" font-size="12" fill="var(--ink-2)">• Interactive ℙ↔ℚ Atlas &amp; DeFi Microstructure Book</text>
+      <text x="458" y="294" font-size="12" fill="var(--ink-2)">• DSR-Ops Leakage Benchmark &amp; Tax-Convex APIs</text>
+
+      <text x="427" y="352" text-anchor="middle" class="mono" font-size="12" fill="var(--ink-2)">← Requires $100M+ Colocation ····· Accessibility to Nimble Quants &amp; Founders →</text>
+    </svg>
