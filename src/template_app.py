@@ -33,13 +33,24 @@ SVG_SPRITE = """<svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true
 def render_app(
     meta, acts, lanes, floors, traps, spec_rows, threads, stops, dissectors,
     glossary, tree_nodes, pathways, myths, ledger, books, book_cats, book_gaps,
-    opps, opp_tracks, plates
+    opps, opp_tracks, track_a_matrix, plates
 ) -> str:
     plates_by_id = {p["id"]: p for p in plates}
     acts_by_id = {a["id"]: a for a in acts}
 
     hero_cover_svg = plates_by_id["p01"]["svg"].replace("p01-", "hero-p01-")
     opp_quad_svg = plates_by_id["p14"]["svg"].replace("p14-", "opp-p14-")
+    track_a_svg = plates_by_id["p15"]["svg"].replace("p15-", "ta-p15-")
+
+    track_a_rows_html = "".join(
+        f'<tr><th scope="row">{esc(r["opp"])}</th>'
+        f'<td data-lbl="Min Capital" style="font-family:var(--mono);font-size:13px;">{esc(r["min_cap"])}</td>'
+        f'<td data-lbl="Data Cost">{esc(r["data_cost"])}</td>'
+        f'<td data-lbl="Latency">{esc(r["latency"])}</td>'
+        f'<td data-lbl="Gross Edge" style="font-family:var(--mono);font-size:13px;">{esc(r["gross_edge"])}</td>'
+        f'<td data-lbl="Retail Verdict"><strong style="color:var(--c-act6);">{esc(r["retail_tier"])}</strong></td></tr>'
+        for r in track_a_matrix
+    )
 
     floors_html = "".join(
         f'<button type="button" class="floor-btn" data-floor="{i}" aria-pressed="{"true" if i == 0 else "false"}" style="--fc:{fl["color"]}" onclick="selectFloor({i})">'
@@ -223,7 +234,7 @@ def render_app(
         <button type="button" class="nav-link" data-nav-view="journey" onclick="switchView('journey', null, true)">Journey <span class="nav-count">{len(stops)}</span></button>
         <button type="button" class="nav-link" data-nav-view="dissector" onclick="switchView('dissector', null, true)">Equations <span class="nav-count">{len(dissectors)}</span></button>
         <button type="button" class="nav-link" data-nav-view="tree" onclick="switchView('tree', null, true)">Graph <span class="nav-count">{len(tree_nodes)}</span></button>
-        <button type="button" class="nav-link" data-nav-view="labs" onclick="switchView('labs', null, true)">Labs <span class="nav-count">5</span></button>
+        <button type="button" class="nav-link" data-nav-view="labs" onclick="switchView('labs', null, true)">Labs <span class="nav-count">6</span></button>
         <button type="button" class="nav-link" data-nav-view="books" onclick="switchView('books', null, true)">Books <span class="nav-count">{len(books)}</span></button>
         <button type="button" class="nav-link" data-nav-view="opps" onclick="switchView('opps', null, true)">Opportunities <span class="nav-count">{len(opps)}</span></button>
       </nav>
@@ -386,14 +397,15 @@ def render_app(
       <div class="sec-card" id="treeInspectorMount" aria-live="polite"></div>
     </section>
 
-    <!-- 5. INTERACTIVE QUANT LABORATORIES (5 SIMULATORS) -->
+    <!-- 5. INTERACTIVE QUANT LABORATORIES (6 SIMULATORS) -->
     <section id="view-labs" hidden>
       <div class="filter-row" role="group" aria-label="Select interactive laboratory">
-        <button type="button" class="tool-pill" data-lab-btn="lab-kelly" aria-pressed="true" onclick="selectLab('lab-kelly')">Lab 1 · Ergodicity &amp; Kelly Ruin</button>
+        <button type="button" class="tool-pill" data-lab-btn="lab-kelly" aria-pressed="true" onclick="selectLab('lab-kelly')">Lab 1 · Ergodicity &amp; Kelly</button>
         <button type="button" class="tool-pill" data-lab-btn="lab-vol" aria-pressed="false" onclick="selectLab('lab-vol')">Lab 2 · Vol Smile &amp; Greeks</button>
-        <button type="button" class="tool-pill" data-lab-btn="lab-exec" aria-pressed="false" onclick="selectLab('lab-exec')">Lab 3 · Almgren–Chriss &amp; √Q Impact</button>
+        <button type="button" class="tool-pill" data-lab-btn="lab-exec" aria-pressed="false" onclick="selectLab('lab-exec')">Lab 3 · Almgren–Chriss &amp; √Q</button>
         <button type="button" class="tool-pill" data-lab-btn="lab-dsr" aria-pressed="false" onclick="selectLab('lab-dsr')">Lab 4 · Deflated Sharpe Grid</button>
-        <button type="button" class="tool-pill" data-lab-btn="lab-opp" aria-pressed="false" onclick="selectLab('lab-opp')">Lab 5 · Opportunity Stress-Tester</button>
+        <button type="button" class="tool-pill" data-lab-btn="lab-opp" aria-pressed="false" onclick="selectLab('lab-opp')">Lab 5 · Moat Radar</button>
+        <button type="button" class="tool-pill" data-lab-btn="lab-tracka" aria-pressed="false" onclick="selectLab('lab-tracka')">Lab 6 · Track A Alpha Sim</button>
       </div>
       <div class="sec-card" id="labMount" aria-live="polite"></div>
     </section>
@@ -431,7 +443,25 @@ def render_app(
         <figcaption style="font-size:14.5px;color:var(--ink-2);margin-block-start:8px;">{esc(plates_by_id["p14"]["say"])}</figcaption>
       </figure>
 
-      <div class="filter-row" role="group" aria-label="Filter opportunities by track">{opp_track_btns}</div>
+      <div class="filter-row" role="group" aria-label="Filter opportunities by track">
+        {opp_track_btns}
+        <button type="button" id="togglePlaybooksBtn" class="tool-pill" aria-expanded="false" onclick="toggleAllPlaybooks()">Expand All Track A Playbooks</button>
+        <button type="button" class="tool-pill" style="border-color:var(--c-act2);color:var(--c-act2);" onclick="switchView('labs','lab-tracka',true)">Open Lab 6: Track A Net-Edge Simulator →</button>
+      </div>
+
+      <div id="trackADeepSection" class="sec-card">
+        <span class="eyebrow" style="color:var(--c-act6);">Track A Deep-Dive · Solo Retail ($2k) to Boutique Quant ($25M)</span>
+        <h2 style="font-size:24px;">Six Forced-Counterparty Alpha Engines Ranked by Accessibility</h2>
+        <div class="plate-svg-wrap" style="margin-block-end:16px;">{track_a_svg}</div>
+        <div tabindex="0" role="region" aria-labelledby="ta-mat-cap" class="table-wrapper">
+          <table class="data-table">
+            <caption id="ta-mat-cap">Track A Execution Matrix (Expand any card below for exact formulas, APIs &amp; worked P&amp;L)</caption>
+            <thead><tr><th>Track A Strategy</th><th>Min Viable Capital</th><th>Data Stack Cost</th><th>Latency Needed</th><th>Historical Gross Edge</th><th>Solo / Retail Tier</th></tr></thead>
+            <tbody>{track_a_rows_html}</tbody>
+          </table>
+        </div>
+      </div>
+
       <div id="oppsMount" style="margin-block-end:26px;" aria-live="polite"></div>
 
       <div class="sec-card">
@@ -453,7 +483,7 @@ def render_app(
       </div>
 
       <div>
-        <h2 style="font-size:24px;margin-block-end:12px;">All 14 Standalone Adaptive Vector Plates (Print &amp; Dark-Mode Ready SVG)</h2>
+        <h2 style="font-size:24px;margin-block-end:12px;">All {len(plates)} Standalone Adaptive Vector Plates (Print &amp; Dark-Mode Ready SVG)</h2>
         {plates_html}
       </div>
     </section>

@@ -387,9 +387,30 @@ select.tool-pill { max-inline-size: min(100%, calc(100vw - 40px)); min-inline-si
 .eq-inspector { margin-block: 14px; padding: 18px; border-radius: var(--r-md); background: var(--surface-2); border: 2px solid var(--tc, var(--accent)); font-size: 15px; }
 .sym-row-active { background: color-mix(in oklab, var(--accent) 13%, var(--surface)) !important; }
 
-/* Rigor / Derivation Drawer */
-.grad-drawer { margin-block: 14px; border-radius: var(--r-md); border: 1.5px solid color-mix(in oklab, var(--c-act5) 40%, var(--line)); background: color-mix(in oklab, var(--c-act5) 6%, var(--surface)); padding: 14px 18px; }
-.grad-drawer summary { cursor: pointer; font-weight: 800; font-size: 15px; color: var(--c-act5); min-block-size: 38px; display: flex; align-items: center; justify-content: space-between; }
+/* Rigor / Derivation & Track A Playbook Accordion Drawers (modern-web-guidance accordion) */
+.grad-drawer, .playbook-drawer { margin-block: 14px; border-radius: var(--r-md); border: 1.5px solid color-mix(in oklab, var(--c-act5) 40%, var(--line)); background: color-mix(in oklab, var(--c-act5) 6%, var(--surface)); padding: 12px 16px; }
+.playbook-drawer { margin-block: 10px 0; border-color: color-mix(in oklab, var(--c-act2) 45%, var(--line)); background: color-mix(in oklab, var(--c-act2) 6%, var(--surface)); }
+.grad-drawer summary, .playbook-drawer summary {
+  list-style: none; cursor: pointer; font-weight: 800; font-size: 14.5px; color: var(--c-act5);
+  min-block-size: 38px; display: flex; align-items: center; gap: 8px;
+}
+.playbook-drawer summary { color: var(--c-act2); }
+.grad-drawer summary::-webkit-details-marker, .playbook-drawer summary::-webkit-details-marker { display: none; }
+.playbook-drawer summary::before {
+  content: "▸"; display: inline-block; font-size: 14px; line-height: 1; flex-shrink: 0;
+}
+.playbook-drawer[open] > summary::before { rotate: 90deg; }
+.playbook-drawer::details-content {
+  interpolate-size: allow-keywords; overflow: clip; contain: layout;
+}
+.playbook-drawer:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .playbook-drawer summary::before { transition: rotate 0.2s ease; }
+  .playbook-drawer::details-content {
+    transition: block-size 0.25s ease-in-out, content-visibility 0.25s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
 
 /* Responsive @container Tables with Sticky Headers (modern-web-guidance responsive-table) */
 .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1.5px solid var(--line); border-radius: var(--r-md); background: var(--surface); }

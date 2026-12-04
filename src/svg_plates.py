@@ -581,4 +581,52 @@ def build_plates(standalone: bool = False) -> list:
         "svg": wrap_svg("p14", "0 0 820 390", "Quadrant map plotting quantitative finance opportunities by structural moat versus capital accessibility", p14_body, standalone),
     })
 
+    # Plate 15: Track A Structural Alpha Taxonomy (Horizon vs Capital Floor)
+    p15_body = """
+      <text x="28" y="32" class="mono" font-size="12" font-weight="700" fill="var(--ink-3)">PLATE 15 · TRACK A STRUCTURAL ALPHA BLUEPRINT (SOLO RETAIL TO BOUTIQUE DESK)</text>
+      <text x="28" y="58" class="serif" font-size="18.5" font-weight="800">Six Forced-Counterparty Engines Plotted by Holding Horizon vs. Capital Floor</text>
+
+      <rect x="28" y="78" width="764" height="292" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <line x1="108" y1="328" x2="762" y2="328" stroke="var(--line-2)" stroke-width="1.6"/>
+      <line x1="108" y1="98" x2="108" y2="328" stroke="var(--line-2)" stroke-width="1.6"/>
+
+      <text x="98" y="132" text-anchor="end" class="mono" font-size="11.5" fill="var(--ink-2)">$250k+ ISO</text>
+      <text x="98" y="214" text-anchor="end" class="mono" font-size="11.5" fill="var(--ink-2)">$25k–$50k</text>
+      <text x="98" y="298" text-anchor="end" class="mono" font-size="11.5" fill="var(--c-act6)">$2k–$15k</text>
+      <line x1="108" y1="252" x2="762" y2="252" stroke="var(--c-act6)" stroke-dasharray="5 4"/>
+      <text x="754" y="244" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--c-act6)">↑ Tier-2 Python / Options · ↓ Tier-1 Solo Sweet Spot</text>
+
+      <rect x="336" y="106" width="246" height="48" rx="8" fill="var(--surface)" stroke="var(--c-act3)" stroke-width="1.8"/>
+      <text x="350" y="127" font-size="12" font-weight="800" fill="var(--c-act3)">#04 Nodal Power INC/DEC</text>
+      <text x="350" y="144" font-size="11.5" fill="var(--ink-2)">Weather ramp vs utility DAM</text>
+
+      <rect x="128" y="176" width="222" height="52" rx="8" fill="var(--surface)" stroke="var(--c-act7)" stroke-width="1.8"/>
+      <text x="140" y="197" font-size="12" font-weight="800" fill="var(--c-act7)">#02 0DTE Gamma &amp; Dispersion</text>
+      <text x="140" y="215" font-size="11.5" fill="var(--ink-2)">OPRA signed flow · Defined risk</text>
+
+      <rect x="372" y="176" width="218" height="52" rx="8" fill="var(--surface)" stroke="var(--c-act2)" stroke-width="1.8"/>
+      <text x="384" y="197" font-size="12" font-weight="800" fill="var(--c-act2)">#01 v4 Hook + Perp-Hedged LP</text>
+      <text x="384" y="215" font-size="11.5" fill="var(--ink-2)">Fees + Funding − Mitigated LVR</text>
+
+      <rect x="128" y="264" width="204" height="52" rx="8" fill="var(--surface)" stroke="var(--c-act6)" stroke-width="2"/>
+      <text x="140" y="285" font-size="12" font-weight="800" fill="var(--c-act6)">#06 Prediction Ladder Parity</text>
+      <text x="140" y="303" font-size="11.5" fill="var(--ink-2)">Dutch-book &amp; CME/Deribit RV</text>
+
+      <rect x="346" y="264" width="200" height="52" rx="8" fill="var(--surface)" stroke="var(--c-act6)" stroke-width="2"/>
+      <text x="358" y="285" font-size="12" font-weight="800" fill="var(--c-act6)">#05 SEC 10-K Supply-Chain</text>
+      <text x="358" y="303" font-size="11.5" fill="var(--ink-2)">Customer → small-cap lag</text>
+
+      <rect x="560" y="264" width="194" height="52" rx="8" fill="var(--surface)" stroke="var(--c-act6)" stroke-width="2"/>
+      <text x="572" y="285" font-size="12" font-weight="800" fill="var(--c-act6)">#03 Tax-Loss &amp; Spin-Offs</text>
+      <text x="572" y="303" font-size="11.5" fill="var(--ink-2)">Dec TLH &amp; ETF cap orphans</text>
+
+      <text x="435" y="352" text-anchor="middle" class="mono" font-size="12" fill="var(--ink-2)">Sub-Minute / Intraday ····· Holding Horizon ····· Multi-Day / 6-Week Swing →</text>
+    """
+    plates.append({
+        "id": "p15", "slug": "15-track-a-alpha-taxonomy", "act": "Track A · Structural Alpha",
+        "title": "Plate 15 · Track A Structural Alpha Map: Holding Horizon vs. Minimum Viable Capital",
+        "say": "Three Track A engines (#06 Prediction Parity, #05 SEC Supply-Chain Lead-Lag, and #03 Tax-Loss / Spin-Off Forced Flows) sit squarely in the $2k–$50k solo-quant sweet spot.",
+        "svg": wrap_svg("p15", "0 0 820 390", "Map of all six Track A structural alpha strategies plotted across holding horizon and minimum capital", p15_body, standalone),
+    })
+
     return plates

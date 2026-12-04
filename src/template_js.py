@@ -32,11 +32,17 @@ APP_JS = r"""
     // Lab 5: Opportunity Stress-Tester
     oName: 'Uniswap v4 Vol-Adaptive Hook + Cross-L2 Solver',
     oForced: 85, oCapShield: 82, oPitClean: 90, oExecSurv: 78, oTailConv: 74, oDataMoat: 84,
+    // Lab 6: Track A Structural Alpha Net-Edge Simulator
+    taMode: 'pred', // 'pred' (#06), 'amm' (#01), 'flow' (#03/#05)
+    taSumAsk: 0.945, taFeeBps: 110, taDays: 6,
+    taFeeApr: 26, taFundApr: 12, taVol: 55, taConc: 4.0, taHookShield: 45,
+    taCapK: 60, taAdvM: 8, taGrossBps: 380, taSpreadBps: 22,
     // Books & Opps filters
     bookCat: 'all',
     bookFreeOnly: false,
     bookQuery: '',
     oppTrack: 'all',
+    trackAExpanded: false,
     expertOpen: false,
     doneStops: [],
     trapsTested: {},
@@ -303,7 +309,7 @@ APP_JS = r"""
         if (subTarget && DATA.tree.some((n) => n.id === subTarget)) state.treeNodeId = subTarget;
         renderTree();
       } else if (targetView === 'labs') {
-        if (subTarget && ['lab-kelly', 'lab-vol', 'lab-exec', 'lab-dsr', 'lab-opp'].includes(subTarget)) state.labId = subTarget;
+        if (subTarget && ['lab-kelly', 'lab-vol', 'lab-exec', 'lab-dsr', 'lab-opp', 'lab-tracka'].includes(subTarget)) state.labId = subTarget;
         renderLab();
       } else if (targetView === 'books') {
         if (subTarget && DATA.bookCats.some((c) => c.id === subTarget)) state.bookCat = subTarget;
@@ -1170,7 +1176,7 @@ APP_JS = r"""
           </div>
         </div>
       `;
-    } else {
+    } else if (state.labId === 'lab-opp') {
       const axes = [
         { k: 'oForced', lbl: '1. Forced Counterparty', val: state.oForced },
         { k: 'oCapShield', lbl: '2. Capacity Shield', val: state.oCapShield },
@@ -1228,6 +1234,158 @@ APP_JS = r"""
           </div>
         </div>
       `;
+    } else if (state.labId === 'lab-tracka') {
+      const modeTabs = `
+        <div class="filter-row" style="margin-block-end:14px;">
+          <button type="button" class="tool-pill" aria-pressed="${state.taMode === 'pred' ? 'true' : 'false'}" onclick="updLabStr('taMode','pred')">A · Prediction Ladder Parity (#06)</button>
+          <button type="button" class="tool-pill" aria-pressed="${state.taMode === 'amm' ? 'true' : 'false'}" onclick="updLabStr('taMode','amm')">B · v4 Hook + Perp-Hedged LP (#01)</button>
+          <button type="button" class="tool-pill" aria-pressed="${state.taMode === 'flow' ? 'true' : 'false'}" onclick="updLabStr('taMode','flow')">C · Small-Cap Forced Flow &amp; Supply Chain (#03/#05)</button>
+        </div>
+      `;
+      if (state.taMode === 'pred') {
+        const grossEdgePct = (1 - state.taSumAsk) * 100;
+        const feePct = state.taFeeBps / 100;
+        const lockCostPct = 4.5 * (state.taDays / 365);
+        const netPct = grossEdgePct - feePct - lockCostPct;
+        const annApr = netPct * (365 / Math.max(1, state.taDays));
+        const b1 = Math.max(4, grossEdgePct * 24), b2 = Math.max(4, (feePct + lockCostPct) * 24), b3 = Math.max(4, Math.abs(netPct) * 24);
+        mount.innerHTML = `
+          <div class="orient-banner"><strong>Lab 6A · Track A Prediction-Market Dutch-Book &amp; Digital Parity Simulator (Opp #06):</strong> Sweep a mutually exclusive outcome ladder when <code>∑ Ask &lt; $1.00 − Fees − LockupCost</code>.</div>
+          ${modeTabs}
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <label>Sum of Outcome Bucket Asks (∑ P_ask): <strong>$${state.taSumAsk.toFixed(3)}</strong>
+                <input type="range" min="0.900" max="1.010" step="0.005" value="${state.taSumAsk}" oninput="updLab('taSumAsk', this.value)">
+              </label>
+              <label>Combined Taker/Winner Fees &amp; Slippage: <strong>${state.taFeeBps} bps</strong>
+                <input type="range" min="20" max="350" step="10" value="${state.taFeeBps}" oninput="updLab('taFeeBps', this.value)">
+              </label>
+              <label>Days Until Settlement Lockup: <strong>${state.taDays} days</strong>
+                <input type="range" min="1" max="60" step="1" value="${state.taDays}" oninput="updLab('taDays', this.value)">
+              </label>
+            </div>
+            <div class="sim-stage">
+              <div class="kpi-strip">
+                <div class="kpi-box"><span>Gross Parity Gap</span><span class="kpi-val">${grossEdgePct.toFixed(2)}%</span></div>
+                <div class="kpi-box"><span>Net Locked Profit</span><span class="kpi-val" style="color:${netPct > 0 ? 'var(--c-act6)' : 'var(--c-crisis)'};">${netPct >= 0 ? '+' : ''}${netPct.toFixed(2)}%</span></div>
+                <div class="kpi-box"><span>Annualized Simple Yield</span><span class="kpi-val" style="color:${annApr > 0 ? 'var(--c-act2)' : 'var(--c-crisis)'};">${annApr.toFixed(1)}%/yr</span></div>
+              </div>
+              <div class="plate-svg-wrap">
+                <svg viewBox="0 0 560 230" role="img" aria-label="Prediction market arbitrage waterfall">
+                  <rect width="560" height="230" rx="10" fill="var(--surface)"/>
+                  <line x1="50" y1="186" x2="510" y2="186" stroke="var(--line-2)"/>
+                  <rect x="92" y="${186 - Math.min(145, b1)}" width="92" height="${Math.min(145, b1)}" rx="6" fill="var(--m-act2)"/>
+                  <text x="138" y="208" text-anchor="middle" font-size="12" font-weight="700">Gross Gap (+${grossEdgePct.toFixed(2)}%)</text>
+                  <rect x="234" y="${186 - Math.min(145, b2)}" width="92" height="${Math.min(145, b2)}" rx="6" fill="var(--m-crisis)"/>
+                  <text x="280" y="208" text-anchor="middle" font-size="12" font-weight="700">Fees+SOFR (−${(feePct+lockCostPct).toFixed(2)}%)</text>
+                  <rect x="376" y="${186 - Math.min(145, b3)}" width="92" height="${Math.min(145, b3)}" rx="6" fill="${netPct > 0 ? 'var(--m-act6)' : 'var(--m-crisis)'}"/>
+                  <text x="422" y="208" text-anchor="middle" font-size="12" font-weight="800">Net Arb (${netPct >= 0 ? '+' : ''}${netPct.toFixed(2)}%)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.taMode === 'amm') {
+        const sig = state.taVol / 100;
+        const rawLvrPct = (1 / 8) * sig * sig * state.taConc * 100;
+        const effLvrPct = rawLvrPct * (1 - state.taHookShield / 100);
+        const rebalPct = 0.85 * Math.sqrt(state.taConc) * sig * 2.2;
+        const grossIn = state.taFeeApr + state.taFundApr;
+        const netApr = grossIn - effLvrPct - rebalPct;
+        mount.innerHTML = `
+          <div class="orient-banner"><strong>Lab 6B · Uniswap v4 Dynamic-Hook + Short-Perp Funding Simulator (Opp #01):</strong> Balance Swap Fees + Perp Funding against concentrated <code>LVR = ⅛ σ² · c_tick</code> and hedge rebalance drag.</div>
+          ${modeTabs}
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <label>Pool Swap Fee APR: <strong>${state.taFeeApr}%/yr</strong>
+                <input type="range" min="4" max="70" step="2" value="${state.taFeeApr}" oninput="updLab('taFeeApr', this.value)">
+              </label>
+              <label>Short Perp Funding Rate (r_fund): <strong>${state.taFundApr >= 0 ? '+' : ''}${state.taFundApr}%/yr</strong>
+                <input type="range" min="-20" max="40" step="1" value="${state.taFundApr}" oninput="updLab('taFundApr', this.value)">
+              </label>
+              <label>Token Realized Volatility (σ): <strong>${state.taVol}%/yr</strong>
+                <input type="range" min="20" max="110" step="5" value="${state.taVol}" oninput="updLab('taVol', this.value)">
+              </label>
+              <label>Tick Concentration Multiplier (c_tick): <strong>${state.taConc.toFixed(1)}×</strong>
+                <input type="range" min="1.0" max="12.0" step="0.5" value="${state.taConc}" oninput="updLab('taConc', this.value)">
+              </label>
+              <label>v4 Dynamic-Fee Hook LVR Shield: <strong>${state.taHookShield}%</strong>
+                <input type="range" min="0" max="75" step="5" value="${state.taHookShield}" oninput="updLab('taHookShield', this.value)">
+              </label>
+            </div>
+            <div class="sim-stage">
+              <div class="kpi-strip">
+                <div class="kpi-box"><span>Fees + Funding In</span><span class="kpi-val">+${grossIn.toFixed(1)}%/yr</span></div>
+                <div class="kpi-box"><span>Mitigated LVR + Rebal</span><span class="kpi-val" style="color:var(--c-crisis);">−${(effLvrPct + rebalPct).toFixed(1)}%/yr</span></div>
+                <div class="kpi-box"><span>Net Market-Neutral APR</span><span class="kpi-val" style="color:${netApr > 0 ? 'var(--c-act6)' : 'var(--c-crisis)'};">${netApr >= 0 ? '+' : ''}${netApr.toFixed(1)}%/yr</span></div>
+              </div>
+              <div class="plate-svg-wrap">
+                <svg viewBox="0 0 560 230" role="img" aria-label="Delta-hedged AMM yield decomposition">
+                  <rect width="560" height="230" rx="10" fill="var(--surface)"/>
+                  <line x1="48" y1="184" x2="512" y2="184" stroke="var(--line-2)"/>
+                  <rect x="74" y="${184 - Math.min(140, Math.max(6, grossIn * 2.1))}" width="84" height="${Math.min(140, Math.max(6, grossIn * 2.1))}" rx="6" fill="var(--m-act2)"/>
+                  <text x="116" y="206" text-anchor="middle" font-size="11.8" font-weight="700">Carry (+${grossIn.toFixed(0)}%)</text>
+                  <rect x="196" y="${184 - Math.min(140, Math.max(6, rawLvrPct * 2.1))}" width="84" height="${Math.min(140, Math.max(6, rawLvrPct * 2.1))}" rx="6" fill="var(--surface-3)" stroke="var(--c-crisis)" stroke-dasharray="4 3"/>
+                  <text x="238" y="206" text-anchor="middle" font-size="11.8" fill="var(--ink-2)">Unshielded LVR</text>
+                  <rect x="318" y="${184 - Math.min(140, Math.max(6, (effLvrPct + rebalPct) * 2.1))}" width="84" height="${Math.min(140, Math.max(6, (effLvrPct + rebalPct) * 2.1))}" rx="6" fill="var(--m-crisis)"/>
+                  <text x="360" y="206" text-anchor="middle" font-size="11.8" font-weight="700">v4 Bleed (−${(effLvrPct+rebalPct).toFixed(1)}%)</text>
+                  <rect x="432" y="${184 - Math.min(140, Math.max(6, Math.abs(netApr) * 2.1))}" width="72" height="${Math.min(140, Math.max(6, Math.abs(netApr) * 2.1))}" rx="6" fill="${netApr > 0 ? 'var(--m-act6)' : 'var(--m-crisis)'}"/>
+                  <text x="468" y="206" text-anchor="middle" font-size="11.8" font-weight="800">Net (${netApr.toFixed(1)}%)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Small-cap Forced-Flow & Supply-Chain Lead-Lag (20-stock equal-weight basket)
+        const perStockDollars = (state.taCapK * 1000) / 20;
+        const pov = perStockDollars / (state.taAdvM * 1e6);
+        const rtImpactBps = 2 * 0.65 * 260 * Math.sqrt(pov); // round-trip √Q impact at σ_d=2.6%
+        const netUserBps = state.taGrossBps - state.taSpreadBps - rtImpactBps;
+        // Compare against a $50M institutional pod slice ($2.5M per stock!)
+        const podPov = 2.5 / state.taAdvM;
+        const podImpactBps = 2 * 0.65 * 260 * Math.sqrt(podPov);
+        const netPodBps = state.taGrossBps - state.taSpreadBps - podImpactBps;
+
+        mount.innerHTML = `
+          <div class="orient-banner"><strong>Lab 6C · Small-Cap Forced-Flow &amp; Supply-Chain Capacity Shield (Opps #03 &amp; #05):</strong> Compare your net post-impact bps on a 20-stock small-cap basket against a <strong>$50M institutional pod</strong> crushed by <code>√(Q/V)</code> slippage!</div>
+          ${modeTabs}
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <label>Your 20-Stock Basket Capital: <strong>$${state.taCapK.toLocaleString()}k ($${(perStockDollars/1000).toFixed(1)}k / stock)</strong>
+                <input type="range" min="10" max="2000" step="10" value="${state.taCapK}" oninput="updLab('taCapK', this.value)">
+              </label>
+              <label>Target Small-Cap Stock ADV: <strong>$${state.taAdvM}M / day</strong>
+                <input type="range" min="2" max="50" step="1" value="${state.taAdvM}" oninput="updLab('taAdvM', this.value)">
+              </label>
+              <label>Gross Event / Lead-Lag Alpha: <strong>+${state.taGrossBps} bps</strong>
+                <input type="range" min="120" max="650" step="10" value="${state.taGrossBps}" oninput="updLab('taGrossBps', this.value)">
+              </label>
+              <label>Round-Trip Spread + Borrow Cost: <strong>${state.taSpreadBps} bps</strong>
+                <input type="range" min="8" max="65" step="2" value="${state.taSpreadBps}" oninput="updLab('taSpreadBps', this.value)">
+              </label>
+            </div>
+            <div class="sim-stage">
+              <div class="kpi-strip">
+                <div class="kpi-box"><span>Your √Q Slippage</span><span class="kpi-val">${rtImpactBps.toFixed(1)} bps</span></div>
+                <div class="kpi-box"><span>Your Net Trade Edge</span><span class="kpi-val" style="color:${netUserBps > 0 ? 'var(--c-act6)' : 'var(--c-crisis)'};">${netUserBps >= 0 ? '+' : ''}${netUserBps.toFixed(0)} bps</span></div>
+                <div class="kpi-box"><span>$50M Pod Net Edge</span><span class="kpi-val" style="color:${netPodBps > 50 ? 'var(--c-act3)' : 'var(--c-crisis)'};">${netPodBps >= 0 ? '+' : ''}${netPodBps.toFixed(0)} bps</span></div>
+              </div>
+              <p style="font-size:14px;color:var(--ink-2);margin-block-end:8px;">At <strong>$${state.taAdvM}M ADV</strong>, your $${(perStockDollars/1000).toFixed(1)}k order is <strong>${(pov*100).toFixed(3)}% of ADV</strong>, whereas a $50M pod ($2.5M/name = ${(podPov*100).toFixed(1)}% ADV) burns <strong>${podImpactBps.toFixed(0)} bps</strong> in round-trip impact!</p>
+              <div class="plate-svg-wrap">
+                <svg viewBox="0 0 560 220" role="img" aria-label="Solo trader versus institutional pod net alpha comparison">
+                  <rect width="560" height="220" rx="10" fill="var(--surface)"/>
+                  <line x1="60" y1="168" x2="500" y2="168" stroke="var(--line-2)"/>
+                  <rect x="130" y="${168 - Math.min(130, Math.max(6, netUserBps * 0.24))}" width="110" height="${Math.min(130, Math.max(6, Math.abs(netUserBps) * 0.24))}" rx="6" fill="${netUserBps > 0 ? 'var(--m-act6)' : 'var(--m-crisis)'}"/>
+                  <text x="185" y="192" text-anchor="middle" font-size="12.5" font-weight="800">You (+${netUserBps.toFixed(0)} bps)</text>
+                  <rect x="320" y="${168 - (netPodBps > 0 ? Math.min(130, netPodBps * 0.24) : 4)}" width="110" height="${Math.min(130, Math.max(8, Math.abs(netPodBps) * 0.24))}" rx="6" fill="${netPodBps > 40 ? 'var(--m-act3)' : 'var(--m-crisis)'}"/>
+                  <text x="375" y="192" text-anchor="middle" font-size="12.5" font-weight="800">$50M Pod (${netPodBps >= 0 ? '+' : ''}${netPodBps.toFixed(0)} bps)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
   }
 
@@ -1278,18 +1436,56 @@ APP_JS = r"""
     `).join('')}</div>`;
   }
 
-  /* 7. 15-OPPORTUNITY 2026-2030 RADAR */
+  /* 7. 15-OPPORTUNITY 2026-2030 RADAR + TRACK A EXECUTION PLAYBOOKS */
   window.setOppTrack = function (tr) { state.oppTrack = tr; renderOpps(); };
+  window.toggleAllPlaybooks = function () {
+    const drawers = [...document.querySelectorAll('#oppsMount details.playbook-drawer')];
+    if (!drawers.length) return;
+    const allOpen = drawers.every((d) => d.open);
+    const next = !allOpen;
+    drawers.forEach((d) => { d.open = next; });
+    state.trackAExpanded = next;
+    const btn = document.getElementById('togglePlaybooksBtn');
+    if (btn) {
+      btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+      btn.textContent = next ? 'Collapse All Track A Playbooks' : 'Expand All Track A Playbooks';
+    }
+  };
+  document.addEventListener('toggle', (ev) => {
+    if (!ev.target.matches || !ev.target.matches('#oppsMount details.playbook-drawer')) return;
+    const drawers = [...document.querySelectorAll('#oppsMount details.playbook-drawer')];
+    const allOpen = drawers.length > 0 && drawers.every((d) => d.open);
+    const btn = document.getElementById('togglePlaybooksBtn');
+    if (btn) {
+      btn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+      btn.textContent = allOpen ? 'Collapse All Track A Playbooks' : 'Expand All Track A Playbooks';
+    }
+  }, { capture: true });
 
   function renderOpps() {
     const mount = document.getElementById('oppsMount');
     if (!mount) return;
     document.querySelectorAll('[data-otrack]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.otrack === state.oppTrack ? 'true' : 'false'));
+    const trackABox = document.getElementById('trackADeepSection');
+    if (trackABox) trackABox.hidden = (state.oppTrack !== 'all' && state.oppTrack !== 'alpha');
     const list = DATA.opps.filter((o) => state.oppTrack === 'all' || o.track === state.oppTrack);
 
     mount.innerHTML = `<div class="cards-2">${list.map((o) => {
       const tc = o.track === 'alpha' ? 'var(--c-act2)' : (o.track === 'infra' ? 'var(--c-act7)' : 'var(--c-act1)');
       const bks = (o.books || []).map((bid) => DATA.books.find((b) => b.id === bid)).filter(Boolean);
+      const pb = o.playbook;
+      const pbHtml = pb ? `
+        <details class="playbook-drawer" ${state.trackAExpanded ? 'open' : ''}>
+          <summary><span>Execution Playbook, Exact Math, Free APIs &amp; Retail Verdict</span></summary>
+          <div style="padding-block-start:10px;display:grid;gap:8px;font-size:14px;">
+            <p style="margin:0;"><strong style="color:var(--c-act6);">Retail / Solo Feasibility:</strong> ${esc(pb.retail_verdict)}</p>
+            <div style="padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);overflow-x:auto;">${mathHTML(pb.formula, false)}</div>
+            <p style="margin:0;"><strong>Data Feeds &amp; Cost:</strong> ${esc(pb.data_apis)}</p>
+            <p style="margin:0;"><strong>Step-by-Step Rules:</strong> ${esc(pb.entry_exit)}</p>
+            <p style="margin:0;color:var(--ink-2);"><strong>Worked Trade P&amp;L:</strong> ${esc(pb.worked_trade)}</p>
+          </div>
+        </details>
+      ` : '';
       return `
         <article class="sec-card" style="margin-block-end:0;padding:20px;border-block-start:4px solid ${tc};display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
           <div>
@@ -1312,10 +1508,11 @@ APP_JS = r"""
             <p style="font-size:14.5px;margin-block-end:6px;"><strong>Quantitative Blueprint:</strong> ${esc(o.mechanism)}</p>
             <p style="font-size:14px;color:var(--ink-2);margin-block-end:6px;"><strong>Math &amp; Book Stack:</strong> ${esc(o.math_stack)}</p>
             <p style="font-size:14px;color:var(--c-crisis);margin:0;"><strong>#1 Failure Trap:</strong> ${esc(o.trap)}</p>
+            ${pbHtml}
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="tool-pill" onclick="switchView('journey','${o.stop_id}',true)">Study ${o.stop_id.toUpperCase()} →</button>
-            <button type="button" class="tool-pill" onclick="updLabStr('oName','${esc(o.title)}');switchView('labs','lab-opp',true)">Stress-Test in Lab 5 →</button>
+            ${pb ? `<button type="button" class="tool-pill" style="border-color:var(--c-act2);color:var(--c-act2);" onclick="switchView('labs','lab-tracka',true)">Simulate in Lab 6 →</button>` : `<button type="button" class="tool-pill" onclick="updLabStr('oName','${esc(o.title)}');switchView('labs','lab-opp',true)">Stress-Test in Lab 5 →</button>`}
             ${bks[0] ? `<button type="button" class="tool-pill" onclick="switchView('books','${bks[0].cat}',true)">Book: ${esc(bks[0].title.split(':')[0])}</button>` : ''}
           </div>
         </article>
@@ -1462,6 +1659,7 @@ APP_JS = r"""
     renderStopCard();
     renderDissector();
     renderTree();
+    renderOpps();
   };
 })();
 """

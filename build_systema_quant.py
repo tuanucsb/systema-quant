@@ -8,7 +8,7 @@ from src.data_dissector import MASTER_DISSECTORS
 from src.data_glossary import GLOSSARY
 from src.data_tree_and_how import TREE_NODES, GRAPH_PATHWAYS, MYTHS_AND_TRAPS, EMPIRICAL_LEDGER
 from src.data_books import BOOK_CATEGORIES, BOOKS_CANON, BOOK_WHITE_SPACES
-from src.data_opportunities import OPP_TRACKS, OPPORTUNITIES
+from src.data_opportunities import OPP_TRACKS, OPPORTUNITIES, TRACK_A_MATRIX
 from src.svg_plates import build_plates
 from src.template_app import render_app
 
@@ -40,7 +40,7 @@ def main():
         SITE_META, ACTS, BOARD_LANES, FIVE_FLOORS, MIRROR_TRAPS, SPEC_COMPARISON_ROWS,
         SIX_THREADS, STOPS, MASTER_DISSECTORS, GLOSSARY, TREE_NODES, GRAPH_PATHWAYS,
         MYTHS_AND_TRAPS, EMPIRICAL_LEDGER, BOOKS_CANON, BOOK_CATEGORIES, BOOK_WHITE_SPACES,
-        OPPORTUNITIES, OPP_TRACKS, plates_inline,
+        OPPORTUNITIES, OPP_TRACKS, TRACK_A_MATRIX, plates_inline,
     )
     (ROOT / "index.html").write_text(html_doc, encoding="utf-8")
     (ROOT / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
