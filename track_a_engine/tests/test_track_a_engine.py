@@ -6,6 +6,7 @@ import json
 import sqlite3
 from pathlib import Path
 
+from track_a_engine.backtests.crypto_carry_backtest import simulate_pathwise_clmm_perp_vault
 from track_a_engine.core.http_bitemporal import BitemporalHttpClient
 from track_a_engine.core.risk_and_frictions import (
     capacity_ceiling_usd,
@@ -176,3 +177,23 @@ def test_polymarket_2026_dynamic_fee_schedule_and_horizon_interp() -> None:
     assert d_early is not None and d_late is not None
     assert d_late["q_mid"] > d_early["q_mid"]
     assert d_late["bracket_code"] == "5DEC26->6DEC26"
+
+
+def test_pathwise_clmm_simulator_realizes_gamma_bleed_without_fees() -> None:
+    # Oscillating price path (~76% ann vol) with 0% swap fees & 0% funding MUST lose money (realized LVR > 0)
+    dates = [f"2026-01-{i:02d}" for i in range(1, 36)]
+    prices = [100.0 * (1.02 if i % 2 == 1 else 0.98) for i in range(35)]
+    zero_fees = [0.0] * 35
+    zero_fund = [0.0] * 35
+    sim_no_fee = simulate_pathwise_clmm_perp_vault(
+        dates=dates, prices=prices, daily_fee_apy_pct=zero_fees, daily_funding_frac=zero_fund, range_half_width=0.20
+    )
+    assert sim_no_fee["net_total_return_pct"] < -1.0
+
+    # High swap fees overcome the exact same price-oscillation gamma bleed
+    high_fees = [140.0] * 35
+    sim_high_fee = simulate_pathwise_clmm_perp_vault(
+        dates=dates, prices=prices, daily_fee_apy_pct=high_fees, daily_funding_frac=zero_fund, range_half_width=0.20
+    )
+    assert sim_high_fee["net_total_return_pct"] > sim_no_fee["net_total_return_pct"]
+    assert sim_high_fee["net_total_return_pct"] > 0.5

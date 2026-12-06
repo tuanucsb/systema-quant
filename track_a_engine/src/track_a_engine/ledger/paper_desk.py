@@ -180,7 +180,7 @@ class PaperShadowDesk:
         for r in open_rows:
             for ticker in (r["instrument"], r["hedge_leg"]):
                 if ticker not in px_cache and ticker.isalpha() and len(ticker) <= 5:
-                    ser = fetch_yahoo_daily_bars(client, ticker, range_str="1mo", ttl_seconds=300)
+                    ser = fetch_yahoo_daily_bars(client, ticker, range_str="6mo", ttl_seconds=300)
                     if ser is not None:
                         px_cache[ticker] = float(ser.raw_close[-1])
 

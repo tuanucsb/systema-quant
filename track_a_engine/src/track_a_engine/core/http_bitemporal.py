@@ -6,6 +6,7 @@ import hashlib
 import json
 import sqlite3
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -111,9 +112,18 @@ class BitemporalHttpClient:
             data_bytes = json.dumps(json_body).encode("utf-8")
 
         req = urllib.request.Request(full_url, data=data_bytes, headers=headers, method=method.upper())
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            raw_text = resp.read().decode("utf-8")
-            data = json.loads(raw_text)
+        raw_text = ""
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    raw_text = resp.read().decode("utf-8")
+                    data = json.loads(raw_text)
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code == 429 and attempt < 3:
+                    time.sleep(1.8 * (2 ** attempt))
+                    continue
+                raise
 
         assert_ts = time.time()
         eff_ts = effective_ts if effective_ts is not None else assert_ts

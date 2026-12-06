@@ -14,6 +14,7 @@ from track_a_engine.scanners.defi_amm_carry import run_defi_amm_carry_scan
 from track_a_engine.scanners.prediction_parity import run_prediction_parity_scan
 from track_a_engine.scanners.supply_chain_leadlag import run_supply_chain_leadlag_scan
 from track_a_engine.scanners.tax_loss_and_spinoffs import run_tax_loss_and_spinoff_scan
+from track_a_engine.shootout import run_full_strategy_shootout
 
 DEFAULT_REPORTS_DIR = Path(__file__).resolve().parents[2] / "reports"
 
@@ -212,6 +213,7 @@ def main() -> None:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     for cmd_name, help_txt in (
+        ("shootout", "Run 7-strategy multi-year empirical shootout (2011-2026) + live Dec 2026 scan"),
         ("scan-all", "Run all 4 Track A live scanners, backtesters, and generate Markdown/JSON report"),
         ("scan-pred", "Run Prediction-Market Parity + Exact-Horizon Deribit Digital RV scan"),
         ("scan-amm", "Run Delta-Hedged DeFi CLMM + Hyperliquid Perp Funding vs LVR scan"),
@@ -245,6 +247,15 @@ def main() -> None:
         return
 
     cap = float(args.capital)
+    if args.cmd == "shootout":
+        print("Running 7-Strategy Multi-Year Empirical Shootout (2011-2026) + Live Dec 2026 Scan...")
+        out_b = run_full_strategy_shootout(client, capital_usd=cap, output_dir=args.output_dir)
+        if args.record_paper and "live_dec5_scan" in out_b:
+            added = desk.record_from_scan(out_b["live_dec5_scan"])
+            print(f"Recorded {added} new positions into SQLite Shadow Book.")
+        print(f"Saved Shootout Report -> {args.output_dir / 'strategy_shootout_2026.md'}")
+        return
+
     bundle: Dict[str, Any] = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "capital_usd": cap,
